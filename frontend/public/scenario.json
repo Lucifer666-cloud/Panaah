@@ -1,0 +1,7 @@
+{
+  "revision":1,"mode":"EXERCISE","incident":{"id":"I-01","node":"I","people":5},
+  "teams":[{"id":"Alpha","node":"A","seats":6},{"id":"Bravo","node":"B","seats":10}],
+  "refuges":[{"id":"Shelter A","node":"S","free":10},{"id":"Hall C","node":"C","free":30},{"id":"Hotel B","node":"H","free":8}],
+  "edges":[["A","J",6],["B","K",8],["J","I",8],["K","I",12],["J","S",5],["J","C",13],["K","H",5]],
+  "closed":["J-S"]
+}

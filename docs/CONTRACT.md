@@ -1,0 +1,12 @@
+# Panaah exercise API v1
+Local server http://127.0.0.1:8000, frontend http://localhost:5173. Hosted base is stack output ApiUrl. No trailing slash. Anonymous synthetic examples only. No AWS keys, real reports or real GPS. No approval or paid AI call on this public API. CORS is browser behaviour, not authentication.
+
+- GET /health -> {"ok":true,"mode":"EXERCISE"}
+- GET /state -> public/scenario.json in frontend. Each [from,to,minutes] road is bidirectional. Key always follows file order, so blueprint I-K is K-I, I-J is J-I. J-S starts closed. Other roads are assumed open only inside this exercise.
+- POST /simulate with Content-Type application/json and {} for baseline. Optional fields close (array of canonical IDs), people (integer 1..100), removeTeam (Alpha or Bravo), openJ (boolean for five places at J). Every call starts at the same baseline. Carry K-I into each follow-on edit. One group, no splitting. All times synthetic and exclude loading. Response examples in frontend/public/cases.json. HTTP 400 on invalid edits. Display error and keep prior result clearly labelled stale on network failure.
+- plans sorted by minutes, team, refuge. Top row is a proposal. Empty means no eligible plan. Display covered/people and N/A for unavailable time. Never use zero for an unavailable duration. Draw the full ordered path including repeated edges. Rejected team/refuge pairs have reason.
+- Changes require a sample payload, both developers' review and a PR before either side changes v1. Additive fields preferred.
+
+## To implement after v1 (not in starter)
+Keep an exercise session in memory in React. Report I-01, review group size, propose, explicitly approve, mark NEEDS_REVIEW if a closure crosses the approved route, require revised approval, acknowledge contact and arrival. Keep Simulation Lab edits separate from session events. Disable approval for no plan or stale response. Do not imply multi-user persistence from this.
+For persistent writes Yash owns POST /plans/approve with {incidentId,team,refuge,revision,requestId}, POST /events with {eventId,edgeId,status,revision} and POST /plans/status with {planId,status,revision}. Require authenticated coordinator and server revalidation. Success returns new revision and plan, stale 409, unauthorised 401/403. Protect approvals using conditional transactional writes. Until authentication is working, use local tests and clearly labelled local demo. Never turn on anonymous writes.

@@ -1,0 +1,370 @@
+[
+  {
+    "input": {},
+    "output": {
+      "mode": "SIMULATION",
+      "revision": 1,
+      "closed": [
+        "J-S"
+      ],
+      "people": 5,
+      "covered": 5,
+      "plans": [
+        {
+          "team": "Alpha",
+          "refuge": "Hotel B",
+          "minutes": 31,
+          "path": [
+            "A",
+            "J",
+            "I",
+            "K",
+            "H"
+          ]
+        },
+        {
+          "team": "Alpha",
+          "refuge": "Hall C",
+          "minutes": 35,
+          "path": [
+            "A",
+            "J",
+            "I",
+            "J",
+            "C"
+          ]
+        },
+        {
+          "team": "Bravo",
+          "refuge": "Hotel B",
+          "minutes": 37,
+          "path": [
+            "B",
+            "K",
+            "I",
+            "K",
+            "H"
+          ]
+        },
+        {
+          "team": "Bravo",
+          "refuge": "Hall C",
+          "minutes": 41,
+          "path": [
+            "B",
+            "K",
+            "I",
+            "J",
+            "C"
+          ]
+        }
+      ],
+      "rejected": [
+        {
+          "team": "Alpha",
+          "refuge": "Shelter A",
+          "reason": "no eligible path"
+        },
+        {
+          "team": "Bravo",
+          "refuge": "Shelter A",
+          "reason": "no eligible path"
+        }
+      ]
+    }
+  },
+  {
+    "input": {
+      "close": [
+        "K-I"
+      ]
+    },
+    "output": {
+      "mode": "SIMULATION",
+      "revision": 1,
+      "closed": [
+        "J-S",
+        "K-I"
+      ],
+      "people": 5,
+      "covered": 5,
+      "plans": [
+        {
+          "team": "Alpha",
+          "refuge": "Hall C",
+          "minutes": 35,
+          "path": [
+            "A",
+            "J",
+            "I",
+            "J",
+            "C"
+          ]
+        }
+      ],
+      "rejected": [
+        {
+          "team": "Alpha",
+          "refuge": "Shelter A",
+          "reason": "no eligible path"
+        },
+        {
+          "team": "Alpha",
+          "refuge": "Hotel B",
+          "reason": "no eligible path"
+        },
+        {
+          "team": "Bravo",
+          "refuge": "Shelter A",
+          "reason": "no eligible path"
+        },
+        {
+          "team": "Bravo",
+          "refuge": "Hall C",
+          "reason": "no eligible path"
+        },
+        {
+          "team": "Bravo",
+          "refuge": "Hotel B",
+          "reason": "no eligible path"
+        }
+      ]
+    }
+  },
+  {
+    "input": {
+      "close": [
+        "K-I",
+        "J-I"
+      ]
+    },
+    "output": {
+      "mode": "SIMULATION",
+      "revision": 1,
+      "closed": [
+        "J-I",
+        "J-S",
+        "K-I"
+      ],
+      "people": 5,
+      "covered": 0,
+      "plans": [],
+      "rejected": [
+        {
+          "team": "Alpha",
+          "refuge": "Shelter A",
+          "reason": "no eligible path"
+        },
+        {
+          "team": "Alpha",
+          "refuge": "Hall C",
+          "reason": "no eligible path"
+        },
+        {
+          "team": "Alpha",
+          "refuge": "Hotel B",
+          "reason": "no eligible path"
+        },
+        {
+          "team": "Bravo",
+          "refuge": "Shelter A",
+          "reason": "no eligible path"
+        },
+        {
+          "team": "Bravo",
+          "refuge": "Hall C",
+          "reason": "no eligible path"
+        },
+        {
+          "team": "Bravo",
+          "refuge": "Hotel B",
+          "reason": "no eligible path"
+        }
+      ]
+    }
+  },
+  {
+    "input": {
+      "close": [
+        "K-I"
+      ],
+      "openJ": true
+    },
+    "output": {
+      "mode": "SIMULATION",
+      "revision": 1,
+      "closed": [
+        "J-S",
+        "K-I"
+      ],
+      "people": 5,
+      "covered": 5,
+      "plans": [
+        {
+          "team": "Alpha",
+          "refuge": "Temporary J",
+          "minutes": 22,
+          "path": [
+            "A",
+            "J",
+            "I",
+            "J"
+          ]
+        },
+        {
+          "team": "Alpha",
+          "refuge": "Hall C",
+          "minutes": 35,
+          "path": [
+            "A",
+            "J",
+            "I",
+            "J",
+            "C"
+          ]
+        }
+      ],
+      "rejected": [
+        {
+          "team": "Alpha",
+          "refuge": "Shelter A",
+          "reason": "no eligible path"
+        },
+        {
+          "team": "Alpha",
+          "refuge": "Hotel B",
+          "reason": "no eligible path"
+        },
+        {
+          "team": "Bravo",
+          "refuge": "Shelter A",
+          "reason": "no eligible path"
+        },
+        {
+          "team": "Bravo",
+          "refuge": "Hall C",
+          "reason": "no eligible path"
+        },
+        {
+          "team": "Bravo",
+          "refuge": "Hotel B",
+          "reason": "no eligible path"
+        },
+        {
+          "team": "Bravo",
+          "refuge": "Temporary J",
+          "reason": "no eligible path"
+        }
+      ]
+    }
+  },
+  {
+    "input": {
+      "removeTeam": "Alpha"
+    },
+    "output": {
+      "mode": "SIMULATION",
+      "revision": 1,
+      "closed": [
+        "J-S"
+      ],
+      "people": 5,
+      "covered": 5,
+      "plans": [
+        {
+          "team": "Bravo",
+          "refuge": "Hotel B",
+          "minutes": 37,
+          "path": [
+            "B",
+            "K",
+            "I",
+            "K",
+            "H"
+          ]
+        },
+        {
+          "team": "Bravo",
+          "refuge": "Hall C",
+          "minutes": 41,
+          "path": [
+            "B",
+            "K",
+            "I",
+            "J",
+            "C"
+          ]
+        }
+      ],
+      "rejected": [
+        {
+          "team": "Alpha",
+          "refuge": "Shelter A",
+          "reason": "team unavailable"
+        },
+        {
+          "team": "Alpha",
+          "refuge": "Hall C",
+          "reason": "team unavailable"
+        },
+        {
+          "team": "Alpha",
+          "refuge": "Hotel B",
+          "reason": "team unavailable"
+        },
+        {
+          "team": "Bravo",
+          "refuge": "Shelter A",
+          "reason": "no eligible path"
+        }
+      ]
+    }
+  },
+  {
+    "input": {
+      "people": 11
+    },
+    "output": {
+      "mode": "SIMULATION",
+      "revision": 1,
+      "closed": [
+        "J-S"
+      ],
+      "people": 11,
+      "covered": 0,
+      "plans": [],
+      "rejected": [
+        {
+          "team": "Alpha",
+          "refuge": "Shelter A",
+          "reason": "insufficient seats"
+        },
+        {
+          "team": "Alpha",
+          "refuge": "Hall C",
+          "reason": "insufficient seats"
+        },
+        {
+          "team": "Alpha",
+          "refuge": "Hotel B",
+          "reason": "insufficient seats"
+        },
+        {
+          "team": "Bravo",
+          "refuge": "Shelter A",
+          "reason": "insufficient seats"
+        },
+        {
+          "team": "Bravo",
+          "refuge": "Hall C",
+          "reason": "insufficient seats"
+        },
+        {
+          "team": "Bravo",
+          "refuge": "Hotel B",
+          "reason": "insufficient seats"
+        }
+      ]
+    }
+  }
+]
