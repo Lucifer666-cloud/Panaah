@@ -229,3 +229,44 @@ Limitations:
 Next:
 A3.5 - integrate React Mission Control with the local v2
 API and verify the complete browser-to-database exercise.
+
+## 19 December — A4.1 DynamoDB storage adapter
+
+Branch: feat/dynamo-storage
+Base commit: 9f6e811
+Checkpoint commit: pending
+
+Implemented:
+- DynamoDB single-item persistence adapter
+- Explicit conditional initialization
+- Strongly consistent reads
+- Conditional revision-based atomic writes
+- Deterministic history replay
+- Persistent idempotency semantics
+- Competing approval protection
+- Uncertain write reconciliation
+- Bounded item payload
+- Temporary storage error mapping to HTTP 503
+
+Verification:
+- Backend: 46 tests passed
+- New DynamoDB adapter tests: 13 passed
+- All 17 contract examples verified against injected client
+- Existing SQLite HTTP backend preserved
+- Infrastructure build: passed
+- Frontend build: passed
+
+Limitations:
+- DynamoDB tests use an offline protocol double, not AWS.
+- Actual DynamoDB service behaviour remains unverified.
+- Public API v1 and local HTTP v2 are unchanged.
+- No cloud deployment or anonymous mutation endpoints.
+- AWS credits requested but not yet received.
+
+Parallel dependency:
+Suhani is implementing A3.5 frontend integration using
+the existing local SQLite-backed API v2.
+
+Next:
+A4.2 - prepare cloud Lambda integration, coordinator
+authorization, scoped IAM and CloudFormation offline.

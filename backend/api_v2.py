@@ -6,6 +6,7 @@ gated separately by local_v2.py, before calling dispatch().
 import json
 import sqlite3
 
+from dynamo_storage import DynamoUnavailable
 from session import SessionConflict
 
 ROUTES = {
@@ -159,6 +160,8 @@ def dispatch(store, path, body, road_ids):
         return 400, error(400)
     except SessionConflict:
         return 409, error(409)
+    except DynamoUnavailable:
+        return 503, error(503)
     except sqlite3.Error as exc:
         # Compare the base code, including extended SQLite error codes.
         code = getattr(exc, "sqlite_errorcode", 0) or 0
