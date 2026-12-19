@@ -4,6 +4,7 @@ import { FixtureCheck } from '../components/FixtureCheck'
 import { ExerciseConnection } from '../components/ExerciseConnection'
 import { ExerciseIncidentReview } from '../components/ExerciseIncidentReview'
 import { ExerciseClosures } from '../components/ExerciseClosures'
+import { ExerciseAcknowledgements } from '../components/ExerciseAcknowledgements'
 import { ExerciseProposals } from '../components/ExerciseProposals'
 import { ExerciseSimulationLab } from '../components/ExerciseSimulationLab'
 import { ExerciseAuditTimeline, ExerciseRefugeCapacity, ExerciseSnapshotReport, ExerciseTeamAssignments } from '../components/ExerciseRecords'
@@ -128,7 +129,7 @@ function AppContent() {
       {activePage === 'rescue-teams' && (exercise.mode === 'exercise' ? <ExerciseTeamAssignments /> : <RescueTeamsPage scenario={data.scenario} cases={data.cases} onViewMap={(caseIndex, planIndex) => navigateToMap({ caseIndex, planIndex })} />)}
       {activePage === 'safe-havens' && (exercise.mode === 'exercise' ? <ExerciseRefugeCapacity /> : <SafeHavensPage scenario={data.scenario} selectedPlan={selectedOperationPlan} onViewMap={node => navigateToMap({ focusNode: node })} />)}
       {activePage === 'rescue-operations' && (exercise.mode === 'exercise'
-        ? <><ExerciseProposals key={exercise.revision ?? 'none'} /><ExerciseClosures key={`closures-${exercise.revision ?? 'none'}`} /></>
+        ? <><ExerciseProposals key={exercise.revision ?? 'none'} /><ExerciseClosures key={`closures-${exercise.revision ?? 'none'}`} /><ExerciseAcknowledgements key={`ack-${exercise.revision ?? 'none'}`} /></>
         : <RescueOperationsPage cases={data.cases} caseIndex={operationsSelection.caseIndex} planIndex={operationsSelection.planIndex} onSelectionChange={selectOperation} onPlanSelect={selectOperationPlan} onViewMap={(caseIndex, planIndex) => navigateToMap({ caseIndex, planIndex })} />)}
       {activePage === 'simulation-lab' && (exercise.mode === 'exercise'
         ? <ExerciseSimulationLab snapshot={exercise.snapshot} current={exercise.status === 'connected' && !exercise.stale} />
