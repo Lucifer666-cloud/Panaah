@@ -316,3 +316,57 @@ unverified. Synthetic exercise only.
 Next:
 Live cloud deployment after billing and credit verification.
 Continue local frontend integration in parallel.
+
+## 19 December — A5.1 Sarathi intelligence layer
+
+Branch: feat/sarathi-tools
+Base implementation: 7fe93c6
+Dependency: PR #6 — Cloud backend infrastructure
+
+Implemented:
+- Six read-only copilot tools
+- Ten labelled synthetic question cases
+- Deterministic evidence-backed explanations
+- Independent counterfactual simulations
+- Bedrock Converse tool selection adapter
+- Strict tool name and argument validation
+- Single model request limit per accepted invocation
+- Explicit model failure handling
+- Separate optional IAM-only Sarathi Lambda stack
+- Reproducible deployment artifact and checksum
+
+Verification:
+- Sarathi-focused tests: 13 passed
+- Complete backend regression: 71 passed
+- Contract reference examples: 17 passed
+- Original infrastructure build: passed
+- Cloud v2 infrastructure build: passed
+- Optional Sarathi infrastructure build: passed
+- Frontend build: passed
+- Git whitespace checks: passed
+
+Demonstration:
+31 / 35 / unreachable / 22-minute scenarios preserved.
+Additional cases: 37 minutes without Alpha at baseline;
+unreachable with eleven modeled passengers.
+
+Contract changes:
+None. No public AI endpoint added.
+
+Cloud status:
+Offline only. AWS credit and model access pending.
+No actual Bedrock inference performed.
+
+Limitations:
+Sarathi currently uses ten fixed synthetic questions
+and isolated scripted R2/R4 snapshots.
+Live model tool-selection accuracy is unverified.
+No arbitrary report intake or frontend AI integration.
+
+Next:
+Confirm AWS account and billing readiness.
+Complete live backend deployment and integration QA.
+Perform an optional authorized Bedrock demonstration
+if model and credit availability permit.
+
+
