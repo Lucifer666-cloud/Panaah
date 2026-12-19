@@ -13,7 +13,7 @@ export function downloadActivityCsv(events: ActivityEvent[]) {
   downloadBlob(new Blob([csv], { type: 'text/csv;charset=utf-8' }), `panaah-activity-${new Date().toISOString().slice(0, 10)}.csv`)
 }
 
-function downloadBlob(blob: Blob, filename: string) {
+export function downloadBlob(blob: Blob, filename: string) {
   const url = URL.createObjectURL(blob)
   const link = document.createElement('a')
   link.href = url
@@ -24,7 +24,7 @@ function downloadBlob(blob: Blob, filename: string) {
   window.setTimeout(() => URL.revokeObjectURL(url), 1000)
 }
 
-type PdfLine = { text: string; kind: 'title' | 'section' | 'body' | 'muted' | 'blank' }
+export type PdfLine = { text: string; kind: 'title' | 'section' | 'body' | 'muted' | 'blank' }
 type ReportData = { scenario: Scenario; cases: FixtureCase[]; selectedCaseIndex: number; selectedPlan: Plan | null; events: ActivityEvent[]; generatedAt: string }
 
 function ascii(value: string) {
@@ -33,7 +33,7 @@ function ascii(value: string) {
 
 function escapePdf(value: string) { return ascii(value).replaceAll('\\', '\\\\').replaceAll('(', '\\(').replaceAll(')', '\\)') }
 
-function wrap(value: string, limit = 91) {
+export function wrapPdfText(value: string, limit = 91) {
   const words = ascii(value).split(/\s+/)
   const lines: string[] = []
   let line = ''
@@ -95,10 +95,10 @@ function makeReportLines(data: ReportData): PdfLine[] {
     if (event.details) lines.push({ text: event.details, kind: 'muted' })
   })
   lines.push({ text: '', kind: 'blank' }, { text: 'This report summarizes supplied fixture responses and local browser-session actions. It is not a live or persistent operational audit.', kind: 'muted' })
-  return lines.flatMap(line => line.kind === 'blank' ? [line] : wrap(line.text).map(text => ({ ...line, text })))
+  return lines.flatMap(line => line.kind === 'blank' ? [line] : wrapPdfText(line.text).map(text => ({ ...line, text })))
 }
 
-function buildPdf(lines: PdfLine[]) {
+export function buildPdf(lines: PdfLine[]) {
   const pages: PdfLine[][] = []
   let page: PdfLine[] = []
   let height = 0
