@@ -142,3 +142,43 @@ endpoints have been enabled.
 ChatGPT/Codex assisted with architecture, implementation,
 test generation, troubleshooting and documentation.
 All implemented checkpoints require local verification.
+
+## 19 December — A3.3 Proposed API v2 contract
+
+Branch: feat/api-contract-v2
+Base commit: 030faab
+Checkpoint commit: pending
+
+Confirmed preceding work:
+- PR #1: lifecycle engine, commit 6d5b017
+- PR #2: transactional storage, commit 030faab
+- PR #2 depends on PR #1
+
+Proposed contract:
+- Seven versioned exercise endpoints
+- Separate operational and hypothetical session state
+- Explicit coordinator approval
+- Revision and idempotency requirements
+- Local operator-token access gate
+- Consistent request, response and error formats
+- Backward compatibility with public API v1
+
+Verification:
+- 17 proposed success examples match the local storage engine
+- Backend regression suite: 21 tests passed
+- Infrastructure build: passed
+- Frontend build: passed
+- Synthetic 31 / 35 / unreachable / 22-minute story preserved
+
+Limitations:
+Contract proposal only. HTTP v2 routes and access control
+are not implemented or verified. Cloud deployment is pending.
+The local token design is not production identity management.
+
+Review required:
+Both developers must approve the proposed contract before
+implementing or integrating v2 endpoints.
+
+Next:
+A3.4 - coordinator-authorized local API with SQLite persistence,
+strict request validation, HTTP integration tests and v1 regression tests.
