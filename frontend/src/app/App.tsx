@@ -3,6 +3,7 @@ import { ActivityPanel } from '../components/ActivityPanel'
 import { FixtureCheck } from '../components/FixtureCheck'
 import { ExerciseConnection } from '../components/ExerciseConnection'
 import { ExerciseIncidentReview } from '../components/ExerciseIncidentReview'
+import { ExerciseClosures } from '../components/ExerciseClosures'
 import { ExerciseProposals } from '../components/ExerciseProposals'
 import { IncidentPanel } from '../components/IncidentPanel'
 import { NetworkMap } from '../components/NetworkMap'
@@ -125,7 +126,7 @@ function AppContent() {
       {activePage === 'rescue-teams' && <RescueTeamsPage scenario={data.scenario} cases={data.cases} onViewMap={(caseIndex, planIndex) => navigateToMap({ caseIndex, planIndex })} />}
       {activePage === 'safe-havens' && <SafeHavensPage scenario={data.scenario} selectedPlan={selectedOperationPlan} onViewMap={node => navigateToMap({ focusNode: node })} />}
       {activePage === 'rescue-operations' && (exercise.mode === 'exercise'
-        ? <ExerciseProposals key={exercise.revision ?? 'none'} />
+        ? <><ExerciseProposals key={exercise.revision ?? 'none'} /><ExerciseClosures key={`closures-${exercise.revision ?? 'none'}`} /></>
         : <RescueOperationsPage cases={data.cases} caseIndex={operationsSelection.caseIndex} planIndex={operationsSelection.planIndex} onSelectionChange={selectOperation} onPlanSelect={selectOperationPlan} onViewMap={(caseIndex, planIndex) => navigateToMap({ caseIndex, planIndex })} />)}
       {activePage === 'simulation-lab' && <SimulationLabPage scenario={data.scenario} cases={data.cases} />}
       {activePage === 'activity-timeline' && <ActivityTimelinePage />}
