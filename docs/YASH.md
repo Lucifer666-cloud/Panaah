@@ -270,3 +270,49 @@ the existing local SQLite-backed API v2.
 Next:
 A4.2 - prepare cloud Lambda integration, coordinator
 authorization, scoped IAM and CloudFormation offline.
+
+## 19 December — A4.2 Cloud backend infrastructure
+
+Branch: feat/cloud-v2
+Base implementation: 932de3b
+Dependency: PR #5 — DynamoDB storage adapter
+
+Implemented:
+- AWS Lambda HTTP API v2 request adapter
+- Cognito access-token authorization
+- Coordinator group and scope enforcement
+- Scoped DynamoDB IAM permissions
+- Separate conditional exercise initializer
+- API Gateway JWT-protected routes
+- Configurable frontend CORS origin
+- CloudFormation infrastructure generation
+- Reproducible Lambda deployment ZIP
+- Artifact checksum manifest
+- CloudWatch log groups with bounded retention
+
+Verification:
+- Cloud adapter and infrastructure tests: 12 passed
+- Full backend regression suite: 58 passed
+- Contract reference examples: 17 passed
+- Original infrastructure build: passed
+- Cloud v2 infrastructure build: passed
+- Frontend build: passed
+- Git whitespace checks: passed
+
+Contract changes:
+None to the approved v2 request and success schemas.
+Gateway-generated error responses may use a different
+envelope from application-generated errors.
+
+Cloud status:
+Resources not deployed. AWS credits pending.
+Cloud authentication and infrastructure tested offline only.
+
+Limitations:
+Real Cognito token issuance, JWT claim representation,
+IAM enforcement and DynamoDB service integration remain
+unverified. Synthetic exercise only.
+
+Next:
+Live cloud deployment after billing and credit verification.
+Continue local frontend integration in parallel.
