@@ -26,6 +26,7 @@ export function ExerciseAcknowledgements() {
 
   return <section className="panel" aria-label="Exercise acknowledgements">
     <div className="panel-heading"><div><div className="eyebrow">EXERCISE ONLY</div><h2>Plan acknowledgements</h2></div></div>
+    <div className="exercise-panel-body">
     {!snapshot || status !== 'connected' || stale ? <p>A current confirmed snapshot is required.</p>
       : !available ? <p>{operationDraft ? 'Discard the prepared operation first.' : 'No acknowledgement is available for this plan.'}</p>
       : <>
@@ -40,5 +41,6 @@ export function ExerciseAcknowledgements() {
           if (available && plan && next) setDraft({ planId: plan.id, status: next, revision: snapshot.revision })
         }}>Prepare {next === 'CONTACTED' ? 'contact' : 'arrival'} acknowledgement</button>}
       </>}
+    </div>
   </section>
 }

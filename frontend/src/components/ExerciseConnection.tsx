@@ -21,7 +21,7 @@ export function ExerciseConnection() {
   }
 
   return (
-    <section className="panel" aria-label="Exercise data source">
+    <section className="panel dashboard-source-card" aria-label="Exercise data source">
       <div className="panel-heading">
         <div>
           <div className="eyebrow">EXERCISE ONLY</div>
@@ -30,14 +30,14 @@ export function ExerciseConnection() {
       </div>
 
       <div className="simulation-control-actions" role="group" aria-label="Select data source">
-        <button
+        {import.meta.env.DEV && <button
           type="button"
           className={mode === 'fixtures' ? 'button-primary' : 'button-secondary'}
           aria-pressed={mode === 'fixtures'}
           onClick={() => dispatch({ type: 'select-mode', mode: 'fixtures' })}
         >
           Fixture demo
-        </button>
+        </button>}
         <button
           type="button"
           className={mode === 'exercise' ? 'button-primary' : 'button-secondary'}
@@ -71,7 +71,7 @@ export function ExerciseConnection() {
       )}
 
       <p role="status" aria-live="polite">
-        {mode === 'fixtures' ? 'Showing local fixtures.' : `Connection: ${status}.`}
+        {mode === 'fixtures' && import.meta.env.DEV ? 'Showing local fixtures.' : `Connection: ${status}.`}
         {mode === 'exercise' && revision !== null && ` Revision R${revision}${stale ? ' (stale)' : ''}.`}
       </p>
       {mode === 'exercise' && message && <p role="status">{message}</p>}

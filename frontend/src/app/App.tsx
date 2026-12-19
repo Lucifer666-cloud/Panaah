@@ -52,8 +52,16 @@ function AppContent() {
   const exercise = useExerciseStore()
 
   useEffect(() => {
+    if (!import.meta.env.DEV) return
     loadFixtures().then(bundle => { setData(bundle); setRefreshedAt(new Date()) }).catch(error => setLoadError(error instanceof Error ? error.message : 'Could not load local scenario data'))
   }, [])
+
+  useEffect(() => {
+    if (!import.meta.env.DEV) exercise.dispatch({ type: 'select-mode', mode: 'exercise' })
+  }, [exercise.dispatch])
+
+  // Fixture views are available only in development.
+  const fixtureData = data!
 
   function selectPlan(plan: Plan, index: number) {
     setSelectedPlan(index)
@@ -95,13 +103,21 @@ function AppContent() {
 
   const selectedOperationPlan = data?.cases[operationsSelection.caseIndex]?.output.plans[operationsSelection.planIndex] ?? null
 
+  if (!import.meta.env.DEV && exercise.mode !== 'exercise') {
+    return <ApplicationLayout refreshedAt={refreshedAt} activePage={activePage} onNavigate={navigate}>
+      <p className="operating-note" role="status">Preparing exercise workspace…</p>
+    </ApplicationLayout>
+  }
+
   return <ApplicationLayout refreshedAt={refreshedAt} activePage={activePage} onNavigate={navigate}>
-    {loadError ? <div className="load-state error-state"><span className="summary-icon amber"><Icon name="alert" /></span><div><h2>Scenario data unavailable</h2><p>{loadError}. Check that Vite is serving both public JSON fixtures.</p></div></div> : !data ? <div className="load-state"><span className="loading-ring" /><div><h2>Loading exercise scenario</h2><p>Reading local scenario and simulation fixtures…</p></div></div> : <>
-      {activePage === 'network-map' && exercise.mode === 'exercise' && <p className="operating-note" role="status">This page still displays fixture demo data. Return to Mission Control to change the data source.</p>}
+    {import.meta.env.DEV && loadError ? <div className="load-state error-state"><span className="summary-icon amber"><Icon name="alert" /></span><div><h2>Scenario data unavailable</h2><p>{loadError}. Check that Vite is serving both public JSON fixtures.</p></div></div> : import.meta.env.DEV && !data ? <div className="load-state"><span className="loading-ring" /><div><h2>Loading exercise scenario</h2><p>Reading local scenario and simulation fixtures…</p></div></div> : <>
+      {activePage === 'network-map' && exercise.mode === 'exercise' && (exercise.snapshot
+        ? <NetworkMap scenario={exercise.snapshot} plan={exercise.snapshot.plan} source="exercise" />
+        : <p className="operating-note" role="status">A confirmed exercise snapshot is required to view the network.</p>)}
       {activePage === 'mission-control' && <ExerciseConnection />}
       {activePage === 'mission-control' && exercise.mode === 'exercise' && exercise.snapshot && <>
-        <section className="intro-row"><div><div className="eyebrow intro-eyebrow">EXERCISE STATE</div><h2>Mission Control</h2><p>{exercise.stale ? 'Last confirmed snapshot · stale' : 'Confirmed exercise snapshot'}</p></div><div className="intro-revision"><span>EXERCISE REVISION</span><b>R{exercise.revision}</b><small>{exercise.status}</small></div></section>
-        <section className="summary-grid" aria-label="Exercise summary">
+        <section className="intro-row mission-overview"><div><div className="eyebrow intro-eyebrow">EXERCISE STATE</div><h2>Mission Control</h2><p>{exercise.stale ? 'Last confirmed snapshot · stale' : 'Confirmed exercise snapshot'}</p></div><div className="intro-revision"><span>EXERCISE REVISION</span><b>R{exercise.revision}</b><small>{exercise.status}</small></div></section>
+        <section className="summary-grid mission-kpis" aria-label="Exercise summary">
           {[
             ['Incident status', exercise.snapshot.incident.status],
             ['Travellers', exercise.snapshot.incident.people],
@@ -109,33 +125,33 @@ function AppContent() {
             ['Free refuge places', exercise.snapshot.refuges.reduce((sum, refuge) => sum + refuge.free, 0)],
           ].map(([label, value]) => <article className="summary-card" key={label}><div className="summary-copy"><span>{label}</span><div className="summary-value">{value}</div></div></article>)}
         </section>
-        <div className="dashboard-grid"><NetworkMap scenario={exercise.snapshot} plan={exercise.snapshot.plan} source="exercise" />
-          <section className="panel"><div className="panel-heading"><div><div className="eyebrow">CONFIRMED SNAPSHOT</div><h2>Exercise plan</h2></div></div>
-            {exercise.snapshot.plan ? <><p>{exercise.snapshot.plan.team} &middot; {exercise.snapshot.plan.refuge}</p><p>{exercise.snapshot.plan.status} &middot; {exercise.snapshot.plan.minutes} simulated min</p><p>{exercise.snapshot.plan.path.join(' → ')}</p></> : <p>No approved plan in this snapshot.</p>}
+        <div className="dashboard-grid mission-dashboard-grid"><NetworkMap scenario={exercise.snapshot} plan={exercise.snapshot.plan} source="exercise" />
+          <section className="panel confirmed-plan-card"><div className="panel-heading"><div><div className="eyebrow">CONFIRMED SNAPSHOT</div><h2>Exercise plan</h2></div></div>
+            <div className="confirmed-plan-body">{exercise.snapshot.plan ? <><p className="confirmed-plan-name">{exercise.snapshot.plan.team} &middot; {exercise.snapshot.plan.refuge}</p><p className="confirmed-plan-meta">{exercise.snapshot.plan.status} &middot; {exercise.snapshot.plan.minutes} simulated min</p><p className="confirmed-plan-route"><code>{exercise.snapshot.plan.path.join(' → ')}</code></p></> : <p>No approved plan in this snapshot.</p>}</div>
           </section>
         </div>
       </>}
       {activePage === 'mission-control' && exercise.mode === 'exercise' && !exercise.snapshot && <p className="operating-note">Exercise dashboard is waiting for a confirmed snapshot.</p>}
-      {activePage === 'mission-control' && exercise.mode === 'fixtures' && <>
-        <section className="intro-row"><div><div className="eyebrow intro-eyebrow">OPERATIONS OVERVIEW <span className="live-pip" /> FIXTURE MODE</div><h2>Good evening, Coordinator</h2><p>Situation overview for the winter corridor exercise.</p></div><div className="intro-revision"><span>SCENARIO REVISION</span><b>R{data.scenario.revision}</b><small>Local exercise state</small></div></section>
-        <SummaryCards scenario={data.scenario} />
-        <div className="dashboard-grid"><NetworkMap scenario={data.scenario} plan={data.cases[0]?.output.plans[selectedPlan] ?? null} /><aside className="dashboard-side"><RescuePlanPanel scenario={data.scenario} baseline={data.cases[0].output} selectedPlan={selectedPlan} onSelect={selectPlan} /><div className="operating-note"><span><Icon name="shield" size={16} /></span><div><b>Human review required</b><p>All routes and capacities shown are illustrative fixture data. This exercise does not dispatch responders.</p></div></div></aside><div className="detail-grid"><IncidentPanel scenario={data.scenario} /><ActivityPanel events={events} /></div></div>
-        <FixtureCheck cases={data.cases} />
+      {import.meta.env.DEV && activePage === 'mission-control' && exercise.mode === 'fixtures' && <>
+        <section className="intro-row mission-overview"><div><div className="eyebrow intro-eyebrow">OPERATIONS OVERVIEW <span className="live-pip" /> FIXTURE MODE</div><h2>Good evening, Coordinator</h2><p>Situation overview for the winter corridor exercise.</p></div><div className="intro-revision"><span>SCENARIO REVISION</span><b>R{fixtureData.scenario.revision}</b><small>Local exercise state</small></div></section>
+        <SummaryCards scenario={fixtureData.scenario} />
+        <div className="dashboard-grid mission-dashboard-grid"><NetworkMap scenario={fixtureData.scenario} plan={fixtureData.cases[0]?.output.plans[selectedPlan] ?? null} /><aside className="dashboard-side"><RescuePlanPanel scenario={fixtureData.scenario} baseline={fixtureData.cases[0].output} selectedPlan={selectedPlan} onSelect={selectPlan} /><div className="operating-note"><span><Icon name="shield" size={16} /></span><div><b>Human review required</b><p>All routes and capacities shown are illustrative fixture data. This exercise does not dispatch responders.</p></div></div></aside><div className="detail-grid"><IncidentPanel scenario={fixtureData.scenario} /><ActivityPanel events={events} /></div></div>
+        <FixtureCheck cases={fixtureData.cases} />
       </>}
       {activePage === 'incidents' && (exercise.mode === 'exercise'
         ? <ExerciseIncidentReview key={exercise.revision ?? 'none'} />
-        : <IncidentsPage scenario={data.scenario} onViewMap={node => navigateToMap({ focusNode: node })} />)}
-      {activePage === 'network-map' && <NetworkMapPage key={mapPreset.token} scenario={data.scenario} cases={data.cases} preset={mapPreset} />}
-      {activePage === 'rescue-teams' && (exercise.mode === 'exercise' ? <ExerciseTeamAssignments /> : <RescueTeamsPage scenario={data.scenario} cases={data.cases} onViewMap={(caseIndex, planIndex) => navigateToMap({ caseIndex, planIndex })} />)}
-      {activePage === 'safe-havens' && (exercise.mode === 'exercise' ? <ExerciseRefugeCapacity /> : <SafeHavensPage scenario={data.scenario} selectedPlan={selectedOperationPlan} onViewMap={node => navigateToMap({ focusNode: node })} />)}
+        : <IncidentsPage scenario={fixtureData.scenario} onViewMap={node => navigateToMap({ focusNode: node })} />)}
+      {import.meta.env.DEV && activePage === 'network-map' && exercise.mode === 'fixtures' && <NetworkMapPage key={mapPreset.token} scenario={fixtureData.scenario} cases={fixtureData.cases} preset={mapPreset} />}
+      {activePage === 'rescue-teams' && (exercise.mode === 'exercise' ? <ExerciseTeamAssignments /> : <RescueTeamsPage scenario={fixtureData.scenario} cases={fixtureData.cases} onViewMap={(caseIndex, planIndex) => navigateToMap({ caseIndex, planIndex })} />)}
+      {activePage === 'safe-havens' && (exercise.mode === 'exercise' ? <ExerciseRefugeCapacity /> : <SafeHavensPage scenario={fixtureData.scenario} selectedPlan={selectedOperationPlan} onViewMap={node => navigateToMap({ focusNode: node })} />)}
       {activePage === 'rescue-operations' && (exercise.mode === 'exercise'
-        ? <><ExerciseProposals key={exercise.revision ?? 'none'} /><ExerciseClosures key={`closures-${exercise.revision ?? 'none'}`} /><ExerciseAcknowledgements key={`ack-${exercise.revision ?? 'none'}`} /></>
-        : <RescueOperationsPage cases={data.cases} caseIndex={operationsSelection.caseIndex} planIndex={operationsSelection.planIndex} onSelectionChange={selectOperation} onPlanSelect={selectOperationPlan} onViewMap={(caseIndex, planIndex) => navigateToMap({ caseIndex, planIndex })} />)}
+        ? <div className="exercise-operations-stack"><ExerciseProposals key={exercise.revision ?? 'none'} /><ExerciseClosures key={`closures-${exercise.revision ?? 'none'}`} /><ExerciseAcknowledgements key={`ack-${exercise.revision ?? 'none'}`} /></div>
+        : <RescueOperationsPage cases={fixtureData.cases} caseIndex={operationsSelection.caseIndex} planIndex={operationsSelection.planIndex} onSelectionChange={selectOperation} onPlanSelect={selectOperationPlan} onViewMap={(caseIndex, planIndex) => navigateToMap({ caseIndex, planIndex })} />)}
       {activePage === 'simulation-lab' && (exercise.mode === 'exercise'
         ? <ExerciseSimulationLab snapshot={exercise.snapshot} current={exercise.status === 'connected' && !exercise.stale} />
-        : <SimulationLabPage scenario={data.scenario} cases={data.cases} />)}
+        : <SimulationLabPage scenario={fixtureData.scenario} cases={fixtureData.cases} />)}
       {activePage === 'activity-timeline' && (exercise.mode === 'exercise' ? <ExerciseAuditTimeline /> : <ActivityTimelinePage />)}
-      {activePage === 'exercise-reports' && (exercise.mode === 'exercise' ? <ExerciseSnapshotReport /> : <ExerciseReportsPage scenario={data.scenario} cases={data.cases} caseIndex={operationsSelection.caseIndex} planIndex={operationsSelection.planIndex} />)}
+      {activePage === 'exercise-reports' && (exercise.mode === 'exercise' ? <ExerciseSnapshotReport /> : <ExerciseReportsPage scenario={fixtureData.scenario} cases={fixtureData.cases} caseIndex={operationsSelection.caseIndex} planIndex={operationsSelection.planIndex} />)}
     </>}
   </ApplicationLayout>
 }

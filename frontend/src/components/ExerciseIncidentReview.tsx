@@ -34,12 +34,14 @@ export function ExerciseIncidentReview() {
 
   return <section className="panel" aria-label="Exercise incident review">
     <div className="panel-heading"><div><div className="eyebrow">EXERCISE ONLY</div><h2>Incident review</h2></div></div>
+    <div className="exercise-panel-body">
     {!snapshot ? <p>No confirmed exercise snapshot is available.</p> : <>
-      <div className="resource-fields">
-        <div><b>{snapshot.incident.id}</b> &middot; Node {snapshot.incident.node}</div>
-        <div>Status {snapshot.incident.status} &middot; R{snapshot.revision}{stale ? ' (stale)' : ''}</div>
-        <div>Reported group &middot; {snapshot.incident.people} people</div>
+      <div className="incident-review-summary">
+        <div className="incident-review-identity"><b>{snapshot.incident.id}</b><span>Node {snapshot.incident.node}</span></div>
+        <div className="incident-review-status"><span className="incident-status-pill">{snapshot.incident.status}</span>
+          <span className="incident-revision">R{snapshot.revision}{stale ? ' · stale' : ''}</span></div>
       </div>
+      <p className="incident-review-group">Reported group &middot; <b>{snapshot.incident.people} people</b></p>
       {canPrepare ? <form onSubmit={prepareReview} noValidate>
         <label htmlFor="review-people">People in group</label>{' '}
         <input id="review-people" type="number" min="1" max="100" step="1" value={people} onChange={event => {
@@ -52,7 +54,8 @@ export function ExerciseIncidentReview() {
             {submitting ? 'Submitting...' : 'Confirm review'}
           </button>{' '}
           <button type="button" className="button-secondary" disabled={submitting} onClick={() => dispatch({ type: 'clear-review' })}>Discard draft</button></div>}
-      </form> : <p>{stale || status !== 'connected' ? 'A current confirmed snapshot is required to prepare a review.' : 'This incident has already moved beyond the reported state.'}</p>}
+      </form> : <p className="incident-review-notice">{stale || status !== 'connected' ? 'A current confirmed snapshot is required to prepare a review.' : 'This incident has already moved beyond the reported state.'}</p>}
     </>}
+    </div>
   </section>
 }

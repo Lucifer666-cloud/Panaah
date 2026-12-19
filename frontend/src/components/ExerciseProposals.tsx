@@ -44,6 +44,7 @@ export function ExerciseProposals() {
 
   return <section className="panel" aria-label="Exercise proposals">
     <div className="panel-heading"><div><div className="eyebrow">EXERCISE ONLY</div><h2>Plan proposals</h2></div></div>
+    <div className="exercise-panel-body">
     {!current ? <p>{stale ? 'The last snapshot is stale. Refresh state and proposals before approval.' : 'A current confirmed snapshot is required to view proposals.'}</p>
       : !available ? <p>Proposals are available while the incident is REVIEWED or ASSIGNED.</p>
       : !result ? <>
@@ -74,5 +75,6 @@ export function ExerciseProposals() {
           {result.rejected.map(item => <p key={`${item.team}-${item.refuge}`}>{item.team} to {item.refuge} · {item.reason}</p>)}
         </details>}
       </>}
+    </div>
   </section>
 }

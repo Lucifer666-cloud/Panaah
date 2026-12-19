@@ -506,6 +506,102 @@ button {
   max-width: 100%;
 }
 
+/* Confirmed plan and operation cards */
+.confirmed-plan-body {
+  display: grid;
+  gap: 10px;
+  padding: 16px 20px 20px;
+}
+
+.confirmed-plan-body p {
+  margin: 0;
+}
+
+.confirmed-plan-name {
+  color: #e6edf2;
+  font-weight: 650;
+}
+
+.confirmed-plan-meta {
+  color: #a2b4bf;
+}
+
+.confirmed-plan-route code {
+  display: inline-block;
+  max-width: 100%;
+  padding: 6px 10px;
+  border: 1px solid #30444e;
+  border-radius: 8px;
+  background: #182832;
+  color: #a8ddd6;
+  font: 500 13px/1.5 ui-monospace, Consolas, monospace;
+  overflow-wrap: anywhere;
+}
+
+.exercise-operations-stack {
+  display: grid;
+  gap: 16px;
+}
+
+.closure-road-body {
+  display: grid;
+  gap: 12px;
+  padding: 16px 20px 20px;
+}
+
+.closure-road-field {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+.closure-road-field select {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.closure-road-body > .button-primary {
+  justify-self: start;
+}
+
+/* Allow the action group to move below the title when space is limited. */
+.topbar {
+  height: auto;
+  min-height: 78px;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  padding-block: 10px;
+}
+
+.topbar-title {
+  flex: 0 0 auto;
+}
+
+.topbar-title h1 {
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+
+.topbar-actions {
+  min-width: 0;
+  flex: 0 1 auto;
+  flex-wrap: wrap;
+  margin-inline-start: auto;
+}
+
+@container workspace (max-width: 850px) {
+  .topbar-actions {
+    flex: 1 1 100%;
+    margin-inline-start: 0;
+  }
+
+  .topbar .exercise-pill,
+  .topbar .source-pill {
+    display: flex;
+  }
+}
+
 @container workspace (max-width: 560px) {
   .connection-token-row {
     padding-inline: 16px;
@@ -513,5 +609,499 @@ button {
 
   .connection-token-row label {
     flex-basis: 100%;
+  }
+}
+
+/* Shared insets for exercise content, empty states and records. */
+.exercise-panel-body {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  padding: 16px 20px 20px;
+}
+
+.exercise-panel-body > p,
+.exercise-panel-body > form,
+.exercise-audit-list p {
+  margin: 0;
+}
+
+.exercise-panel-body > form,
+.exercise-export-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 12px;
+}
+
+.exercise-panel-body > .button-primary,
+.exercise-panel-body > .button-secondary {
+  justify-self: start;
+}
+
+.exercise-panel-body > .resource-fields,
+.exercise-panel-body .closure-road-body {
+  padding: 0;
+}
+
+.panel > :where(p, small, details):not([class]),
+.panel > form:not([class]) {
+  margin: 0;
+  padding: 12px 20px;
+  overflow-wrap: anywhere;
+}
+
+.panel > :where(ul, ol):not([class]),
+.exercise-audit-list {
+  margin: 0;
+  padding: 12px 20px 12px 36px;
+}
+
+.exercise-audit-list li {
+  padding-block: 8px;
+}
+
+.exercise-audit-list p {
+  margin-top: 4px;
+}
+
+.panel > :where(.button-primary, .button-secondary) {
+  margin: 12px 20px;
+}
+
+.simulation-page .simulation-config,
+.simulation-page .simulation-result-panel {
+  overflow: visible;
+}
+
+.simulation-exercise-fields {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.simulation-lock-note {
+  margin: 0;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--line-soft);
+  color: #a9bbc5;
+  line-height: 1.5;
+}
+
+.activity-scope-banner,
+.report-warning,
+.simulation-scope-note,
+.operating-note {
+  padding-inline: 16px;
+}
+
+.timeline-event-row,
+.resource-record,
+.report-table th,
+.report-table td,
+.simulation-table th,
+.simulation-table td {
+  padding-inline: 16px;
+}
+
+.topbar .source-pill {
+  display: inline-flex;
+}
+
+.panel > .resource-fields,
+.panel[aria-label="Exercise data source"] > .simulation-control-actions,
+.simulation-page .simulation-control-group,
+.simulation-page .simulation-control-actions {
+  padding-inline: 20px;
+}
+
+.simulation-exercise-fields > .simulation-toggle-row {
+  margin: 12px 20px;
+}
+
+@container workspace (max-width: 560px) {
+  .exercise-panel-body,
+  .simulation-lock-note,
+  .panel > .resource-fields,
+  .panel[aria-label="Exercise data source"] > .simulation-control-actions,
+  .simulation-page .simulation-control-group,
+  .simulation-page .simulation-control-actions,
+  .panel > :where(p, small, details):not([class]),
+  .panel > form:not([class]) {
+    padding-inline: 16px;
+  }
+
+  .simulation-exercise-fields > .simulation-toggle-row {
+    margin-inline: 16px;
+  }
+}
+
+/* Exercise audit history */
+.timeline-panel > .panel-heading {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: nowrap;
+}
+
+.exercise-audit-list {
+  display: grid;
+  gap: 12px;
+  padding: 16px 20px 0;
+  list-style: none;
+}
+
+.exercise-audit-list .audit-entry {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid #30434e;
+  border-radius: 9px;
+  background: #15242e;
+  transition: background .15s, border-color .15s;
+}
+
+.exercise-audit-list .audit-entry:hover {
+  border-color: #405b64;
+  background: #192b35;
+}
+
+.audit-revision,
+.incident-revision {
+  padding: 5px 8px;
+  border: 1px solid #315357;
+  border-radius: 6px;
+  background: #1b3034;
+  color: #8cd7cf;
+  font: 700 12px/1.4 ui-monospace, Consolas, monospace;
+  white-space: nowrap;
+}
+
+.audit-entry-content {
+  display: grid;
+  justify-items: start;
+  gap: 6px;
+  min-width: 0;
+}
+
+.audit-action {
+  color: #dce8ec;
+  font-size: 12px;
+  font-weight: 750;
+  letter-spacing: .7px;
+}
+
+.audit-entry-content p {
+  margin: 0;
+  color: #a5b7c0;
+  overflow-wrap: anywhere;
+}
+
+.audit-identifiers,
+.audit-identifier {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  min-width: 0;
+}
+
+.audit-identifier {
+  color: #849ba6;
+  font-size: 12px;
+}
+
+.audit-identifier code {
+  display: inline-block;
+  max-width: min(18ch, 100%);
+  overflow: hidden;
+  padding: 3px 7px;
+  border: 1px solid #30444e;
+  border-radius: 6px;
+  background: #111e27;
+  color: #b6cbd2;
+  font: 500 12px/1.4 ui-monospace, Consolas, monospace;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.timeline-panel > .audit-footer-note {
+  display: block;
+  margin: 14px 20px 0;
+  padding: 12px 0 16px;
+  border-top: 1px solid var(--line-soft);
+  color: #82949e;
+}
+
+/* Incident review summary */
+.incident-review-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+}
+
+.incident-review-identity,
+.incident-review-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.incident-review-identity b {
+  color: #e5eef1;
+  font-size: 17px;
+}
+
+.incident-review-identity span,
+.incident-review-group {
+  color: #9eafb9;
+}
+
+.incident-status-pill {
+  padding: 5px 9px;
+  border: 1px solid #36584c;
+  border-radius: 20px;
+  background: #193229;
+  color: #a0e1b8;
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: .6px;
+}
+
+.incident-review-group {
+  padding-block: 4px;
+}
+
+.incident-review-notice {
+  padding: 12px 14px;
+  border: 1px solid #30444e;
+  border-radius: 8px;
+  background: #182832;
+  color: #a5b7c0;
+  line-height: 1.5;
+}
+
+/* Mission Control spacing */
+.dashboard-source-card {
+  margin-bottom: 28px;
+}
+
+.mission-overview {
+  margin-bottom: 22px;
+  gap: 16px;
+}
+
+.mission-overview .intro-eyebrow {
+  margin-bottom: 12px;
+}
+
+.mission-overview h2 {
+  margin: 0 0 6px;
+}
+
+.mission-overview .intro-revision {
+  display: grid;
+  gap: 4px;
+  min-width: 145px;
+  padding: 14px 16px;
+}
+
+.mission-overview .intro-revision b {
+  margin: 0;
+}
+
+.mission-kpis {
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.mission-kpis .summary-card {
+  min-height: 112px;
+  padding: 18px 20px;
+  gap: 12px;
+}
+
+.mission-kpis .summary-copy {
+  display: grid;
+  align-content: start;
+  gap: 5px;
+}
+
+.mission-kpis .summary-copy small {
+  margin: 0;
+}
+
+.mission-dashboard-grid {
+  gap: 16px;
+}
+
+.mission-dashboard-grid .panel-heading {
+  padding: 16px 20px;
+  gap: 10px;
+}
+
+.mission-dashboard-grid .panel-heading .eyebrow {
+  margin-bottom: 6px;
+}
+
+.mission-dashboard-grid .panel-heading h2 {
+  margin-top: 0;
+}
+
+.mission-dashboard-grid .coverage-copy {
+  gap: 10px;
+}
+
+.mission-dashboard-grid .map-frame {
+  padding: 0 20px 16px;
+}
+
+.mission-dashboard-grid .map-topline {
+  min-height: 40px;
+  height: auto;
+  gap: 10px;
+}
+
+.mission-dashboard-grid .map-legend {
+  padding-top: 12px;
+}
+
+.mission-dashboard-grid .map-footnote,
+.mission-dashboard-grid .proposal-disclaimer {
+  padding: 14px 20px;
+}
+
+.mission-dashboard-grid .plan-coverage,
+.mission-dashboard-grid .route-overview,
+.mission-dashboard-grid .plan-facts {
+  padding: 16px 20px;
+}
+
+.mission-dashboard-grid .route-overview,
+.mission-dashboard-grid .plan-facts {
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.mission-dashboard-grid .route-time {
+  display: flex;
+  gap: 6px;
+  padding-inline-start: 12px;
+}
+
+.mission-dashboard-grid .route-time span,
+.mission-dashboard-grid .route-endpoints b {
+  max-width: none;
+}
+
+.mission-dashboard-grid .route-path-label {
+  padding-inline: 20px;
+}
+
+.mission-dashboard-grid .route-path {
+  flex-wrap: wrap;
+  margin: 10px 20px 0;
+  padding: 12px;
+}
+
+@container workspace (max-width: 560px) {
+  .mission-kpis .summary-card {
+    min-height: 96px;
+    padding: 14px 16px;
+  }
+
+  .mission-overview .intro-revision {
+    min-width: 0;
+    padding: 12px 14px;
+  }
+
+  .mission-dashboard-grid .panel-heading,
+  .mission-dashboard-grid .plan-coverage,
+  .mission-dashboard-grid .route-overview,
+  .mission-dashboard-grid .plan-facts,
+  .mission-dashboard-grid .map-footnote,
+  .mission-dashboard-grid .proposal-disclaimer {
+    padding-inline: 16px;
+  }
+
+  .mission-dashboard-grid .map-frame {
+    padding-inline: 12px;
+  }
+}
+
+/* The navigation toggle stays in the sidebar in both expanded and rail views. */
+.sidebar {
+  padding-top: 0;
+}
+
+.sidebar .brand {
+  height: 78px;
+  flex: none;
+  padding: 0 2px;
+  gap: 9px;
+}
+
+.brand-copy {
+  min-width: 0;
+}
+
+.sidebar .navigation-menu {
+  display: inline-grid;
+  flex: none;
+  margin-inline-start: auto;
+}
+
+.nav-collapsed .sidebar {
+  visibility: visible;
+  transform: none;
+  width: 56px;
+  padding-inline: 0;
+  overflow: hidden;
+}
+
+.nav-collapsed .sidebar .brand {
+  justify-content: center;
+  padding: 0;
+}
+
+.nav-collapsed .sidebar .navigation-menu {
+  margin-inline-start: 0;
+}
+
+.nav-collapsed .brand-mark,
+.nav-collapsed .brand-copy,
+.nav-collapsed .workspace-label,
+.nav-collapsed .side-nav,
+.nav-collapsed .sidebar-bottom {
+  display: none;
+}
+
+@media (min-width: 901px) {
+  .nav-collapsed .main-shell {
+    margin-left: 56px;
+  }
+}
+
+@media (max-width: 900px) {
+  .nav-collapsed .sidebar {
+    bottom: auto;
+    height: 78px;
+    background: #0e1822;
+    box-shadow: none;
+  }
+
+  .nav-collapsed .main-shell {
+    margin-left: 0;
+  }
+
+  .nav-collapsed .topbar-title {
+    min-height: 58px;
+    margin-inline-start: 56px;
   }
 }

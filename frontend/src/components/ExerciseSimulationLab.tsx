@@ -55,9 +55,9 @@ export function ExerciseSimulationLab({ snapshot, current, delivery, onPrepared 
     <div className="simulation-workspace">
       <section className="panel simulation-config" aria-label="Hypothetical configuration">
         <div className="panel-heading"><div><div className="eyebrow">CONFIGURATION</div><h3>What-if edits</h3></div></div>
-        {!available ? <p role="status">{snapshot && !current ? 'The exercise snapshot is stale. Refresh it before preparing a simulation.' : 'A current REVIEWED or ASSIGNED exercise is required.'}</p> : null}
+        {!available ? <p className="simulation-lock-note" role="status">{snapshot && !current ? 'The exercise snapshot is stale. Refresh it before preparing a simulation.' : 'A current REVIEWED or ASSIGNED exercise is required.'}</p> : null}
         <form onSubmit={prepare} noValidate>
-          <fieldset disabled={!available}>
+          <fieldset className="simulation-exercise-fields" disabled={!available}>
             <div className="simulation-control-group"><label htmlFor="hypothetical-people">People (optional)</label>{' '}
               <input id="hypothetical-people" type="number" min="1" max="100" step="1" value={people} placeholder={String(snapshot?.incident.people ?? '')} onChange={event => {
                 const value = event.target.value; setPeople(value)

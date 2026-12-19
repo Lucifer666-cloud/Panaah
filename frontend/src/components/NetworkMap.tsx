@@ -28,7 +28,7 @@ export function NetworkMap({ scenario, plan, source = 'fixtures' }: { scenario: 
 
   return <section className="panel map-panel" aria-labelledby="map-heading">
     <div className="panel-heading map-heading"><div><div className="eyebrow">LIVE SCHEMATIC</div><h2 id="map-heading">Rescue network</h2></div><span className="map-tag"><span className="source-dot" /> SCHEMATIC VIEW</span></div>
-    <div className="map-frame"><div className="map-topline"><span><Icon name="pin" size={14} /> Winter corridor · illustrative network</span><span>7 links <b>·</b> {scenario.closed.length} closed</span></div>
+    <div className="map-frame"><div className="map-topline"><span><Icon name="pin" size={14} /> Winter corridor · {source === 'exercise' ? 'exercise network' : 'illustrative network'}</span><span>7 links <b>·</b> {scenario.closed.length} closed</span></div>
       <svg className="network-svg" viewBox="0 0 760 430" role="group" aria-label="Interactive schematic road network with teams, incident, refuges and road closure">
         <defs><pattern id="map-grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M 28 0 L 0 0 0 28" fill="none" stroke="#253848" strokeWidth=".65" opacity=".6" /></pattern></defs>
         <rect width="760" height="430" fill="url(#map-grid)" />
@@ -63,6 +63,6 @@ export function NetworkMap({ scenario, plan, source = 'fixtures' }: { scenario: 
       {node && selectedNode && <div className="node-detail"><span className={`detail-dot ${node.kind}`} /><div><b>{node.label}</b><small>{node.detail}</small></div><button type="button" className="icon-button" aria-label="Close node details" onClick={() => setSelectedNode(null)}><Icon name="close" size={15} /></button></div>}
       <div className="map-legend"><span><i className="legend-symbol team" /> Rescue team</span><span><i className="legend-symbol incident" /> Incident</span><span><i className="legend-symbol refuge" /> Safe haven</span><span><i className="legend-line route" /> Selected route</span><span><i className="legend-line closed" /> Closed road</span></div>
     </div>
-    <div className="map-footnote"><Icon name="shield" size={14} /> Illustrative road times only · Not for navigation or dispatch</div>
+    <div className="map-footnote"><Icon name="shield" size={14} /> {source === 'exercise' ? 'Exercise road times only' : 'Illustrative road times only'} · Not for navigation or dispatch</div>
   </section>
 }

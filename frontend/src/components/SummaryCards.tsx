@@ -9,7 +9,7 @@ export function SummaryCards({ scenario }: { scenario: Scenario }) {
     { label: 'Rescue teams listed', value: String(scenario.teams.length), detail: 'Availability not specified', icon: 'team' as const, tone: 'green' },
     { label: 'Refuge capacity listed', value: String(refugeCapacity), detail: `${scenario.refuges.length} havens · available places`, icon: 'bed' as const, tone: 'violet' },
   ]
-  return <section className="summary-grid" aria-label="Scenario summary">
+  return <section className="summary-grid mission-kpis" aria-label="Scenario summary">
     {cards.map(card => <article className="summary-card" key={card.label}><span className={`summary-icon ${card.tone}`}><Icon name={card.icon} size={19} /></span><div className="summary-copy"><span>{card.label}</span><div className="summary-value">{card.value}</div><small>{card.detail}</small></div><span className={`summary-accent ${card.tone}`} /></article>)}
   </section>
 }

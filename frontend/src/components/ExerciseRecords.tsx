@@ -1,6 +1,27 @@
 import { useExerciseStore } from '../services/ExerciseStore'
 import { auditDescription, exerciseAuditCsv, exerciseReportLines, recordStatus } from '../services/exerciseRecords'
 import { buildPdf, downloadBlob, wrapPdfText } from '../services/reportExports'
+import type { ExerciseAudit } from '../types/v2'
+
+function AuditIdentifier({ label, value }: { label: string; value: string }) {
+  return <span className="audit-identifier"><span>{label}</span><code title={value}>{value}</code></span>
+}
+
+function AuditEntryDetails({ entry }: { entry: ExerciseAudit }) {
+  switch (entry.action) {
+    case 'APPROVE': return <>
+      <p>Approved {entry.plan_id}</p>
+      <div className="audit-identifiers"><AuditIdentifier label="Request" value={entry.request_id} />
+        {entry.supersedes && <AuditIdentifier label="Replaces" value={entry.supersedes} />}</div>
+    </>
+    case 'CLOSE_EDGE': return <>
+      <p>Closed {entry.edge_id}</p>
+      <div className="audit-identifiers"><AuditIdentifier label="Event" value={entry.event_id} />
+        {entry.affected_plan_id && <AuditIdentifier label="Affected plan" value={entry.affected_plan_id} />}</div>
+    </>
+    default: return <p>{auditDescription(entry)}</p>
+  }
+}
 
 function useRecords() {
   const exercise = useExerciseStore()
@@ -31,9 +52,12 @@ export function ExerciseAuditTimeline() {
     <header className="resource-page-intro"><div><div className="eyebrow intro-eyebrow">PERSISTED EXERCISE</div><h2>Exercise Audit Timeline</h2><p>Backend audit records ordered by revision. Browser activity is recorded separately.</p></div></header>
     <RecordNotice />
     <section className="panel timeline-panel"><div className="panel-heading"><div><div className="eyebrow">EXERCISE AUDIT</div><h3>Revision history</h3></div><span className="resource-count">{entries.length}</span></div>
-      {entries.length ? <ol>{entries.map(entry => <li key={entry.revision}><b>R{entry.revision} · {entry.action}</b><p>{auditDescription(entry)}</p></li>)}</ol>
+      {entries.length ? <ol className="exercise-audit-list">{entries.map(entry => <li key={entry.revision} className="audit-entry">
+        <span className="audit-revision">R{entry.revision}</span>
+        <div className="audit-entry-content"><span className="audit-action">{entry.action}</span><AuditEntryDetails entry={entry} /></div>
+      </li>)}</ol>
         : <p>{status === 'ready' || status === 'stale' ? 'No exercise audit events in this snapshot.' : 'No audit records available to display.'}</p>}
-      <small>Event timestamps are not supplied by the v2 contract.</small>
+      <small className="audit-footer-note">Event timestamps are not supplied by the v2 contract.</small>
     </section></>}
   </div>
 }
@@ -81,9 +105,13 @@ export function ExerciseSnapshotReport() {
     <header className="resource-page-intro"><div><div className="eyebrow intro-eyebrow">PERSISTED EXERCISE</div><h2>Exercise Reports</h2><p>Export confirmed exercise records with their source revision.</p></div></header>
     <RecordNotice />
     <section className="panel"><div className="panel-heading"><div><div className="eyebrow">SNAPSHOT EXPORTS</div><h3>Download records</h3></div></div>
+      <div className="exercise-panel-body">
       <p>CSV contains the exercise audit. PDF contains the incident, assignments, capacity and audit. Browser activity and simulations are excluded.</p>
-      <button type="button" className="button-secondary" disabled={status !== 'ready'} onClick={exportCsv}>Export audit CSV</button>{' '}
-      <button type="button" className="button-primary" disabled={status !== 'ready'} onClick={exportPdf}>Export exercise PDF</button>
+      <div className="exercise-export-actions">
+        <button type="button" className="button-secondary" disabled={status !== 'ready'} onClick={exportCsv}>Export audit CSV</button>
+        <button type="button" className="button-primary" disabled={status !== 'ready'} onClick={exportPdf}>Export exercise PDF</button>
+      </div>
+      </div>
     </section>
   </div>
 }
