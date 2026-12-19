@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { ActivityPanel } from '../components/ActivityPanel'
 import { FixtureCheck } from '../components/FixtureCheck'
+import { ExerciseConnection } from '../components/ExerciseConnection'
 import { IncidentPanel } from '../components/IncidentPanel'
 import { NetworkMap } from '../components/NetworkMap'
 import { RescuePlanPanel } from '../components/RescuePlanPanel'
@@ -18,6 +19,7 @@ import { SimulationLabPage } from '../pages/SimulationLabPage'
 import { ActivityTimelinePage } from '../pages/ActivityTimelinePage'
 import { ExerciseReportsPage } from '../pages/ExerciseReportsPage'
 import { useActivityStore } from '../services/activityStore'
+import { ExerciseStoreProvider, useExerciseStore } from '../services/ExerciseStore'
 import { fixtureCaseLabels } from '../services/fixtures'
 
 interface OperationsSelection { caseIndex: number; planIndex: number }
@@ -29,6 +31,10 @@ function pageTitle(page: PageId) {
 }
 
 export default function App() {
+  return <ExerciseStoreProvider><AppContent /></ExerciseStoreProvider>
+}
+
+function AppContent() {
   const [data, setData] = useState<FixtureBundle | null>(null)
   const [loadError, setLoadError] = useState<string | null>(null)
   const [refreshedAt, setRefreshedAt] = useState(new Date())
@@ -37,6 +43,7 @@ export default function App() {
   const [operationsSelection, setOperationsSelection] = useState<OperationsSelection>({ caseIndex: 0, planIndex: 0 })
   const [mapPreset, setMapPreset] = useState<MapPagePreset>({ token: 0, caseIndex: 0, planIndex: 0 })
   const { events, addEvent } = useActivityStore()
+  const exercise = useExerciseStore()
 
   useEffect(() => {
     loadFixtures().then(bundle => { setData(bundle); setRefreshedAt(new Date()) }).catch(error => setLoadError(error instanceof Error ? error.message : 'Could not load local scenario data'))
@@ -84,7 +91,26 @@ export default function App() {
 
   return <ApplicationLayout refreshedAt={refreshedAt} activePage={activePage} onNavigate={navigate}>
     {loadError ? <div className="load-state error-state"><span className="summary-icon amber"><Icon name="alert" /></span><div><h2>Scenario data unavailable</h2><p>{loadError}. Check that Vite is serving both public JSON fixtures.</p></div></div> : !data ? <div className="load-state"><span className="loading-ring" /><div><h2>Loading exercise scenario</h2><p>Reading local scenario and simulation fixtures…</p></div></div> : <>
-      {activePage === 'mission-control' && <>
+      {activePage !== 'mission-control' && exercise.mode === 'exercise' && <p className="operating-note" role="status">This page still displays fixture demo data. Return to Mission Control to change the dashboard data source.</p>}
+      {activePage === 'mission-control' && <ExerciseConnection />}
+      {activePage === 'mission-control' && exercise.mode === 'exercise' && exercise.snapshot && <>
+        <section className="intro-row"><div><div className="eyebrow intro-eyebrow">EXERCISE STATE</div><h2>Mission Control</h2><p>{exercise.stale ? 'Last confirmed snapshot · stale' : 'Confirmed exercise snapshot'}</p></div><div className="intro-revision"><span>EXERCISE REVISION</span><b>R{exercise.revision}</b><small>{exercise.status}</small></div></section>
+        <section className="summary-grid" aria-label="Exercise summary">
+          {[
+            ['Incident status', exercise.snapshot.incident.status],
+            ['Travellers', exercise.snapshot.incident.people],
+            ['Assigned teams', exercise.snapshot.teams.filter(team => team.assignment !== null).length],
+            ['Free refuge places', exercise.snapshot.refuges.reduce((sum, refuge) => sum + refuge.free, 0)],
+          ].map(([label, value]) => <article className="summary-card" key={label}><div className="summary-copy"><span>{label}</span><div className="summary-value">{value}</div></div></article>)}
+        </section>
+        <div className="dashboard-grid"><NetworkMap scenario={exercise.snapshot} plan={exercise.snapshot.plan} source="exercise" />
+          <section className="panel"><div className="panel-heading"><div><div className="eyebrow">CONFIRMED SNAPSHOT</div><h2>Exercise plan</h2></div></div>
+            {exercise.snapshot.plan ? <><p>{exercise.snapshot.plan.team} &middot; {exercise.snapshot.plan.refuge}</p><p>{exercise.snapshot.plan.status} &middot; {exercise.snapshot.plan.minutes} simulated min</p><p>{exercise.snapshot.plan.path.join(' → ')}</p></> : <p>No approved plan in this snapshot.</p>}
+          </section>
+        </div>
+      </>}
+      {activePage === 'mission-control' && exercise.mode === 'exercise' && !exercise.snapshot && <p className="operating-note">Exercise dashboard is waiting for a confirmed snapshot.</p>}
+      {activePage === 'mission-control' && exercise.mode === 'fixtures' && <>
         <section className="intro-row"><div><div className="eyebrow intro-eyebrow">OPERATIONS OVERVIEW <span className="live-pip" /> FIXTURE MODE</div><h2>Good evening, Coordinator</h2><p>Situation overview for the winter corridor exercise.</p></div><div className="intro-revision"><span>SCENARIO REVISION</span><b>R{data.scenario.revision}</b><small>Local exercise state</small></div></section>
         <SummaryCards scenario={data.scenario} />
         <div className="dashboard-grid"><NetworkMap scenario={data.scenario} plan={data.cases[0]?.output.plans[selectedPlan] ?? null} /><aside className="dashboard-side"><RescuePlanPanel scenario={data.scenario} baseline={data.cases[0].output} selectedPlan={selectedPlan} onSelect={selectPlan} /><div className="operating-note"><span><Icon name="shield" size={16} /></span><div><b>Human review required</b><p>All routes and capacities shown are illustrative fixture data. This exercise does not dispatch responders.</p></div></div></aside><div className="detail-grid"><IncidentPanel scenario={data.scenario} /><ActivityPanel events={events} /></div></div>

@@ -10,17 +10,17 @@ export const mapPositions: Record<string, Point> = {
 }
 export const roadKey = (a: string, b: string) => [a, b].sort().join('-')
 
-export function NetworkMap({ scenario, plan }: { scenario: Scenario; plan: Plan | null }) {
+export function NetworkMap({ scenario, plan, source = 'fixtures' }: { scenario: Scenario; plan: Plan | null; source?: 'fixtures' | 'exercise' }) {
   const [selectedNode, setSelectedNode] = useState<string | null>(null)
   const { addEvent } = useActivityStore()
   const nodeData = useMemo(() => {
     const result = new Map<string, { label: string; kind: string; detail: string }>()
     scenario.teams.forEach(team => result.set(team.node, { label: team.id, kind: 'team', detail: `${team.seats} seats · team listed in exercise` }))
     result.set(scenario.incident.node, { label: 'Incident', kind: 'incident', detail: `${scenario.incident.id} · ${scenario.incident.people} travellers` })
-    scenario.refuges.forEach(refuge => result.set(refuge.node, { label: refuge.id, kind: 'refuge', detail: `${refuge.free} available places in fixture` }))
+    scenario.refuges.forEach(refuge => result.set(refuge.node, { label: refuge.id, kind: 'refuge', detail: `${refuge.free} available places in ${source === 'fixtures' ? 'fixture' : 'exercise state'}` }))
     for (const id of scenario.edges.flatMap(edge => [edge[0], edge[1]])) if (!result.has(id)) result.set(id, { label: `Junction ${id}`, kind: 'junction', detail: 'Network junction in schematic' })
     return result
-  }, [scenario])
+  }, [scenario, source])
   const closed = new Set(scenario.closed.map(id => id.toUpperCase()))
   const routePairs = new Set(plan ? plan.path.slice(1).map((node, index) => roadKey(plan.path[index], node)) : [])
   const nodes = [...nodeData.entries()].filter(([id]) => mapPositions[id])
