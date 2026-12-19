@@ -475,3 +475,43 @@ button {
     padding: 8px;
   }
 }
+
+/* Keep view content and panel headings clear of the left edge at every width. */
+.page-content {
+  padding-inline-start: clamp(16px, 2.5cqw, 40px);
+  padding-inline-end: clamp(16px, 2.5cqw, 40px);
+}
+
+.panel-heading {
+  padding-inline-start: 20px;
+}
+
+@container workspace (max-width: 560px) {
+  .panel-heading {
+    padding-inline-start: 16px;
+  }
+}
+
+.connection-token-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  padding: 14px 20px;
+}
+
+.connection-token-row input {
+  flex: 1 1 220px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+@container workspace (max-width: 560px) {
+  .connection-token-row {
+    padding-inline: 16px;
+  }
+
+  .connection-token-row label {
+    flex-basis: 100%;
+  }
+}

@@ -16,13 +16,13 @@ const links: { label: string; icon: IconName; page?: PageId }[] = [
 
 export function Sidebar({ open, mobile, onClose, activePage, onNavigate }: { open: boolean; mobile: boolean; onClose: () => void; activePage: PageId; onNavigate: (page: PageId) => void }) {
   return <>
-    <button type="button" className={`sidebar-scrim ${open && mobile ? 'visible' : ''}`} aria-label="Close navigation" tabIndex={-1} onClick={onClose} />
+    <div className={`sidebar-scrim ${open && mobile ? 'visible' : ''}`} aria-hidden="true" onClick={onClose} />
     <aside id="main-sidebar" inert={!open} className={`sidebar ${open ? 'sidebar-open' : ''}`}>
-      <div className="brand"><span className="brand-mark"><Icon name="shield" size={23} /></span><span><b>panaah</b><small>WINTER RESPONSE</small></span><button type="button" className="icon-button sidebar-close" onClick={onClose} aria-label="Close navigation"><Icon name="close" /></button></div>
+      <div className="brand"><span className="brand-mark"><Icon name="shield" size={23} /></span><span><b>panaah</b><small>WINTER RESPONSE</small></span></div>
       <div className="workspace-label">WORKSPACE <span>01</span></div>
       <nav aria-label="Main navigation" className="side-nav">
         {links.map(link => link.page
-          ? <a key={link.label} href={`#${link.page}`} className={`nav-link ${activePage === link.page ? 'active' : ''}`} aria-current={activePage === link.page ? 'page' : undefined} onClick={() => { onNavigate(link.page!); onClose() }}><Icon name={link.icon} /><span>{link.label}</span></a>
+          ? <a key={link.label} href={`#${link.page}`} className={`nav-link ${activePage === link.page ? 'active' : ''}`} aria-current={activePage === link.page ? 'page' : undefined} onClick={() => onNavigate(link.page!)}><Icon name={link.icon} /><span>{link.label}</span></a>
           : <button key={link.label} type="button" className="nav-link nav-link-disabled" disabled aria-disabled="true" title={`${link.label} is coming soon; unavailable in Phase 5`}>
             <Icon name={link.icon} /><span>{link.label}</span><span className="nav-soon">COMING SOON</span>
           </button>)}
