@@ -158,7 +158,8 @@ class V2HTTPTests(unittest.TestCase):
                                                     auth=False, headers=headers)
         self.assertEqual((status, body), (204, None))
         self.assertEqual(response_headers["Access-Control-Allow-Origin"], DEFAULT_ORIGIN)
-        self.assertEqual(response_headers["Access-Control-Allow-Headers"], "Authorization, Content-Type")
+        self.assertEqual(response_headers["Access-Control-Allow-Headers"],
+                         "Authorization, Content-Type, Idempotency-Key")
         self.assertEqual(response_headers["Vary"], "Origin")
         for origin in ("https://evil.invalid", "null", "http://localhost:5174"):
             blocked = {**headers, "Origin": origin}
@@ -184,6 +185,56 @@ class V2HTTPTests(unittest.TestCase):
         response = self.call("GET", "/v2/state", auth=False, headers={"Origin": DEFAULT_ORIGIN})
         self.assert_error(response, 401, "UNAUTHORIZED")
         self.assertEqual(response[1]["Access-Control-Allow-Origin"], DEFAULT_ORIGIN)
+
+    def test_browser_preflight_and_contract_with_optional_idempotency_header(self):
+        # Reproduce Mission Control's browser transport, including mixed casing.
+        root = Path(__file__).resolve().parents[1]
+        examples = json.loads((root / "docs/contract-v2-examples.json").read_text(
+            encoding="utf-8"))["sequence"]
+        for i, example in enumerate(examples):
+            req = example["request"]
+            method, path = req["method"], req["path"]
+            with self.subTest(example=example["name"]):
+                before = self.state()
+                requested_headers = ("authorization,content-type,idempotency-key" if i % 2
+                                     else "Authorization, Content-Type, IdEmPoTeNcY-KeY")
+                status, headers, body = self.call("OPTIONS", path, auth=False, headers={
+                    "Origin": DEFAULT_ORIGIN, "Access-Control-Request-Method": method,
+                    "Access-Control-Request-Headers": requested_headers})
+                self.assertEqual((status, body), (204, None))
+                self.assertEqual(headers["Access-Control-Allow-Origin"], DEFAULT_ORIGIN)
+                self.assertEqual({h.strip().lower() for h in
+                                  headers["Access-Control-Allow-Headers"].split(",")},
+                                 {"authorization", "content-type", "idempotency-key"})
+                self.assertEqual(self.state(), before)
+                # Different transport keys even for the historical approval retry.
+                status, headers, body = self.call(method, path, req.get("body"), headers={
+                    "Origin": DEFAULT_ORIGIN, "Idempotency-Key": f"browser-example-{i}"})
+                self.assertEqual(status, example["expectedStatus"])
+                self.assertEqual(body, example["expectedBody"])
+                self.assertEqual(headers["Access-Control-Allow-Origin"], DEFAULT_ORIGIN)
+        self.assertEqual(self.state()["revision"], 7)
+        self.assertEqual(len(self.state()["audit"]), 6)
+
+    def test_compatibility_header_never_bypasses_auth_revision_or_body_keys(self):
+        headers = {"Origin": DEFAULT_ORIGIN, "Idempotency-Key": "browser-key"}
+        review = {"incidentId": "I-01", "people": 5, "revision": 1}
+        before = self.state()
+        self.assert_error(self.call("POST", "/v2/incidents/review", review,
+                                    auth=False, headers=headers), 401, "UNAUTHORIZED")
+        self.assertEqual(self.state(), before)
+        self.assertEqual(self.call("POST", "/v2/incidents/review", review,
+                                   headers=headers)[0], 200)
+        self.assert_error(self.call("POST", "/v2/incidents/review", review,
+                                    headers=headers), 409, "CONFLICT")
+        state = self.state()
+        self.assert_error(self.call("POST", "/v2/plans/approve",
+                                    {"incidentId": "I-01", "team": "Alpha", "refuge": "Hotel B",
+                                     "revision": 2}, headers=headers), 400, "INVALID_INPUT")
+        self.assert_error(self.call("POST", "/v2/events",
+                                    {"edgeId": "K-I", "status": "CLOSED",
+                                     "revision": 2}, headers=headers), 400, "INVALID_INPUT")
+        self.assertEqual(self.state(), state)
 
     def test_not_found_wrong_method_and_query(self):
         self.assert_error(self.call("GET", "/state"), 404, "NOT_FOUND")

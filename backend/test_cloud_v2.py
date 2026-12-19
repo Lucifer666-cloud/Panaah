@@ -83,8 +83,9 @@ class CloudAdapterTests(unittest.TestCase):
             with self.subTest(case=case["name"]):
                 req = case["request"]
                 before = self.client.writes
-                self.assertEqual(self.call(event(req["method"], req["path"], req.get("body"))),
-                                 (case["expectedStatus"], case["expectedBody"]))
+                payload = event(req["method"], req["path"], req.get("body"))
+                payload["headers"]["idempotency-key"] = "browser-transport-only"
+                self.assertEqual(self.call(payload), (case["expectedStatus"], case["expectedBody"]))
                 if req["method"] == "GET" or req["path"] == "/v2/simulate":
                     self.assertEqual(self.client.writes, before)
         self.assertEqual(self.client.writes, 7)
@@ -243,6 +244,8 @@ class CloudBuildTests(unittest.TestCase):
         self.assertTrue(pool["AdminCreateUserConfig"]["AllowAdminCreateUserOnly"])
         self.assertFalse(resources["Client"]["Properties"]["GenerateSecret"])
         self.assertEqual(resources["Api"]["Properties"]["CorsConfiguration"]["AllowOrigins"], [{"Ref": "Origin"}])
+        self.assertEqual(resources["Api"]["Properties"]["CorsConfiguration"]["AllowHeaders"],
+                         ["authorization", "content-type", "idempotency-key"])
         self.assertEqual(resources["ExerciseState"]["Properties"]["BillingMode"], "PAY_PER_REQUEST")
 
 

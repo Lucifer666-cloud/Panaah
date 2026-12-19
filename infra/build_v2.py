@@ -7,7 +7,7 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "backend"))
-from api_v2 import ROUTES
+from api_v2 import CORS_HEADERS, ROUTES
 from cloud_v2 import ACCESS_SCOPE, COORDINATOR_GROUP
 from dynamo_storage import SESSION_ID
 
@@ -73,7 +73,7 @@ def template(digest):
     resource("Api", "ApiGatewayV2::Api", Name=sub("${AWS::StackName}-v2"),
              ProtocolType="HTTP", CorsConfiguration={"AllowOrigins": [ref("Origin")],
                  "AllowMethods": ["GET", "POST", "OPTIONS"],
-                 "AllowHeaders": ["authorization", "content-type"], "MaxAge": 60})
+                 "AllowHeaders": [name.lower() for name in CORS_HEADERS], "MaxAge": 60})
     resource("Authorizer", "ApiGatewayV2::Authorizer", ApiId=ref("Api"),
              Name="CognitoAccessToken", AuthorizerType="JWT",
              IdentitySource=["$request.header.Authorization"],

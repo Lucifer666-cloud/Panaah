@@ -369,4 +369,38 @@ Complete live backend deployment and integration QA.
 Perform an optional authorized Bedrock demonstration
 if model and credit availability permit.
 
+## 19 December — Frontend integration CORS hotfix
 
+Branch: feat/integration-cors
+Base: 039deb5
+Dependency: PR #7
+
+Issue:
+Mission Control browser preflight rejected Idempotency-Key,
+preventing authenticated v2 POST requests.
+
+Implemented:
+- Shared case-insensitive CORS header allowlist
+- Idempotency-Key transport compatibility
+- Local HTTP and cloud API Gateway configuration parity
+- Browser-style lifecycle regression tests
+
+Verification:
+- Local HTTP suite: 14 passed
+- Cloud adapter suite: 12 passed
+- Full backend regression: 73 passed
+- Contract examples: 17 passed
+- All infrastructure builds: passed
+
+Contract:
+Additive CORS compatibility only.
+JSON requestId/eventId remain authoritative.
+Authorization and revision guards unchanged.
+
+Cloud status:
+$25 credits reported received.
+Live deployment and billing checks pending.
+
+Next:
+Suhani to verify browser R2-R7 lifecycle.
+Proceed with controlled AWS deployment after cost checks.
