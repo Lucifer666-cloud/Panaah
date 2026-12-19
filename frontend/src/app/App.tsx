@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react'
 import { ActivityPanel } from '../components/ActivityPanel'
 import { FixtureCheck } from '../components/FixtureCheck'
 import { ExerciseConnection } from '../components/ExerciseConnection'
+import { ExerciseIncidentReview } from '../components/ExerciseIncidentReview'
+import { ExerciseProposals } from '../components/ExerciseProposals'
 import { IncidentPanel } from '../components/IncidentPanel'
 import { NetworkMap } from '../components/NetworkMap'
 import { RescuePlanPanel } from '../components/RescuePlanPanel'
@@ -91,7 +93,7 @@ function AppContent() {
 
   return <ApplicationLayout refreshedAt={refreshedAt} activePage={activePage} onNavigate={navigate}>
     {loadError ? <div className="load-state error-state"><span className="summary-icon amber"><Icon name="alert" /></span><div><h2>Scenario data unavailable</h2><p>{loadError}. Check that Vite is serving both public JSON fixtures.</p></div></div> : !data ? <div className="load-state"><span className="loading-ring" /><div><h2>Loading exercise scenario</h2><p>Reading local scenario and simulation fixtures…</p></div></div> : <>
-      {activePage !== 'mission-control' && exercise.mode === 'exercise' && <p className="operating-note" role="status">This page still displays fixture demo data. Return to Mission Control to change the dashboard data source.</p>}
+      {!['mission-control', 'incidents', 'rescue-operations'].includes(activePage) && exercise.mode === 'exercise' && <p className="operating-note" role="status">This page still displays fixture demo data. Return to Mission Control to change the data source.</p>}
       {activePage === 'mission-control' && <ExerciseConnection />}
       {activePage === 'mission-control' && exercise.mode === 'exercise' && exercise.snapshot && <>
         <section className="intro-row"><div><div className="eyebrow intro-eyebrow">EXERCISE STATE</div><h2>Mission Control</h2><p>{exercise.stale ? 'Last confirmed snapshot · stale' : 'Confirmed exercise snapshot'}</p></div><div className="intro-revision"><span>EXERCISE REVISION</span><b>R{exercise.revision}</b><small>{exercise.status}</small></div></section>
@@ -116,11 +118,15 @@ function AppContent() {
         <div className="dashboard-grid"><NetworkMap scenario={data.scenario} plan={data.cases[0]?.output.plans[selectedPlan] ?? null} /><aside className="dashboard-side"><RescuePlanPanel scenario={data.scenario} baseline={data.cases[0].output} selectedPlan={selectedPlan} onSelect={selectPlan} /><div className="operating-note"><span><Icon name="shield" size={16} /></span><div><b>Human review required</b><p>All routes and capacities shown are illustrative fixture data. This exercise does not dispatch responders.</p></div></div></aside><div className="detail-grid"><IncidentPanel scenario={data.scenario} /><ActivityPanel events={events} /></div></div>
         <FixtureCheck cases={data.cases} />
       </>}
-      {activePage === 'incidents' && <IncidentsPage scenario={data.scenario} onViewMap={node => navigateToMap({ focusNode: node })} />}
+      {activePage === 'incidents' && (exercise.mode === 'exercise'
+        ? <ExerciseIncidentReview key={exercise.revision ?? 'none'} />
+        : <IncidentsPage scenario={data.scenario} onViewMap={node => navigateToMap({ focusNode: node })} />)}
       {activePage === 'network-map' && <NetworkMapPage key={mapPreset.token} scenario={data.scenario} cases={data.cases} preset={mapPreset} />}
       {activePage === 'rescue-teams' && <RescueTeamsPage scenario={data.scenario} cases={data.cases} onViewMap={(caseIndex, planIndex) => navigateToMap({ caseIndex, planIndex })} />}
       {activePage === 'safe-havens' && <SafeHavensPage scenario={data.scenario} selectedPlan={selectedOperationPlan} onViewMap={node => navigateToMap({ focusNode: node })} />}
-      {activePage === 'rescue-operations' && <RescueOperationsPage cases={data.cases} caseIndex={operationsSelection.caseIndex} planIndex={operationsSelection.planIndex} onSelectionChange={selectOperation} onPlanSelect={selectOperationPlan} onViewMap={(caseIndex, planIndex) => navigateToMap({ caseIndex, planIndex })} />}
+      {activePage === 'rescue-operations' && (exercise.mode === 'exercise'
+        ? <ExerciseProposals key={exercise.revision ?? 'none'} />
+        : <RescueOperationsPage cases={data.cases} caseIndex={operationsSelection.caseIndex} planIndex={operationsSelection.planIndex} onSelectionChange={selectOperation} onPlanSelect={selectOperationPlan} onViewMap={(caseIndex, planIndex) => navigateToMap({ caseIndex, planIndex })} />)}
       {activePage === 'simulation-lab' && <SimulationLabPage scenario={data.scenario} cases={data.cases} />}
       {activePage === 'activity-timeline' && <ActivityTimelinePage />}
       {activePage === 'exercise-reports' && <ExerciseReportsPage scenario={data.scenario} cases={data.cases} caseIndex={operationsSelection.caseIndex} planIndex={operationsSelection.planIndex} />}
