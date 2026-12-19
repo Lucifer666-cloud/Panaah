@@ -1,7 +1,8 @@
-# Panaah exercise API v2 — PROPOSED (A3.3)
+# Panaah exercise API v2 — APPROVED CONTRACT
 
-**EXERCISE ONLY.** Review draft, not an implemented HTTP API.
-Both developers must approve it before changing API or client behaviour.
+**EXERCISE ONLY.** Contract agreement confirmed by Yash; local HTTP
+implementation is in backend/local_v2.py (A3.4). See LOCAL-V2.md for tests.
+Future contract changes require both developers' approval.
 Existing docs/CONTRACT.md, public v1 routes and fixtures remain unchanged.
 All data, travel times, acknowledgements and routes are synthetic.
 
@@ -12,13 +13,13 @@ No personal data, real reports, actual dispatch, automatic approval or
 medical decisions. The coordinator explicitly approves each plan.
 No AI tool may call mutation routes.
 
-Proposed local v2 base: http://127.0.0.1:8001 (a separate loopback-only
+Local v2 base: http://127.0.0.1:8001 (a separate loopback-only
 server). Existing v1 remains at http://127.0.0.1:8000. No v2 routes are
 added to the public Lambda in A3.3 or the local implementation checkpoint.
 The /v2 path prefix distinguishes mutable session state from v1 fixtures.
 
 All v2 requests require `Authorization: Bearer <local-operator-token>`,
-except CORS preflight. The forthcoming local server uses a high-entropy
+except CORS preflight. The local server uses a high-entropy
 operator capability generated per server run, supplied locally at runtime;
 never commit, log, embed in a Vite bundle, store in browser persistent
 storage or transmit to a hosted frontend. This is a local operator gate,
@@ -36,7 +37,7 @@ DynamoDB persistence are implemented and tested. No anonymous cloud writes.
 
 All paths below are relative to the v2 server origin. JSON responses with
 Cache-Control: no-store. POST requires application/json and an object.
-GET has no request body. No query parameters in this draft. Success: HTTP 200.
+GET has no request body. No query parameters in this contract. Success: HTTP 200.
 
 | Method | Path | Required JSON body |
 |---|---|---|
@@ -169,7 +170,7 @@ All interfaces must show EXERCISE ONLY. The frontend must distinguish v1
 fixture mode, connected local persisted exercise and hypothetical simulation.
 Do not claim cloud persistence, live road safety or real rescued people.
 
-Review gates: both developers approve this document and matching examples;
-then implement and test the local HTTP gate and schema, authorization,
+Acceptance gates: both developers agree to contract changes;
+verify the local HTTP gate and schema, authorization,
 stale and duplicate requests, non-mutating simulations, persistence and
 all six unchanged v1 fixtures. Deploy no new AWS resources now.

@@ -182,3 +182,50 @@ implementing or integrating v2 endpoints.
 Next:
 A3.4 - coordinator-authorized local API with SQLite persistence,
 strict request validation, HTTP integration tests and v1 regression tests.
+
+## 19 December — A3.4 Local HTTP API v2
+
+Branch: feat/local-api-v2
+Base commit: 3c3c5e3
+Checkpoint commit: pending
+
+Contract:
+- Both developers agreed to API v2 before implementation.
+- Seven approved endpoints implemented.
+- Request/response schemas unchanged.
+
+Implemented:
+- Separate loopback-only HTTP server on port 8001
+- Per-run local operator token
+- Exact-origin CORS policy
+- Strict JSON and request validation
+- Standardized HTTP error responses
+- SQLite-backed transactional lifecycle operations
+- Persistent idempotency and revision checks
+- Read-only hypothetical simulation
+- Live HTTP demonstration and restart verification
+
+Verification:
+- Backend: 33 tests passed
+- Live HTTP contract: 17/17 examples passed
+- Synthetic 31 / 35 / unreachable / 22-minute story preserved
+- Competing approvals: one winner
+- Stale revision and unauthorized requests rejected
+- Database contention and corrupt history handled
+- Exact R7 snapshot recovered after server restart
+- Infrastructure and frontend builds passed
+
+API:
+- Public fixture API v1: http://127.0.0.1:8000
+- Local persisted exercise API v2: http://127.0.0.1:8001
+- Default permitted frontend origin: http://localhost:5173
+
+Limitations:
+- Exercise only; not a real rescue or dispatch system.
+- Local token is not production user authentication.
+- No AWS deployment or public v2 mutation endpoints.
+- React frontend integration is pending.
+
+Next:
+A3.5 - integrate React Mission Control with the local v2
+API and verify the complete browser-to-database exercise.

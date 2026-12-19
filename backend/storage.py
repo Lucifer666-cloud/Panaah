@@ -71,7 +71,12 @@ class StoredSession:
         ):
             if revision != current + 1:
                 raise ValueError("Gap in exercise history")
-            result = _apply(session, kind, json.loads(args), current)
+            try:
+                result = _apply(session, kind, json.loads(args), current)
+            except SessionConflict as exc:
+                # A conflict in committed history means corruption, not a
+                # new request conflicting with current state.
+                raise ValueError("Invalid exercise history") from exc
             if result["revision"] != revision:
                 raise ValueError("Invalid exercise history")
             current = revision
