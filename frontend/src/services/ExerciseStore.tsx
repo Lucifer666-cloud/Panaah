@@ -104,7 +104,8 @@ export function exerciseReducer(state: ExerciseState, action: ExerciseAction): E
         operationDraft: state.operationDraft?.kind === 'approval' ? null : state.operationDraft }
     case 'proposals-failed':
       if (state.mode !== 'exercise' || state.snapshot?.revision !== action.revision) return state
-      return { ...state, proposals: null, proposalsMessage: action.message, operationDraft: null }
+      return { ...state, proposals: null, proposalsMessage: action.message,
+        operationDraft: state.operationDraft?.kind === 'approval' ? null : state.operationDraft }
     case 'confirm-approval':
       if (!canApprove(state, action.request.team, action.request.refuge) || !state.snapshot ||
         action.request.incidentId !== state.snapshot.incident.id || action.request.revision !== state.snapshot.revision ||
