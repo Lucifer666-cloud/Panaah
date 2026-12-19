@@ -63,7 +63,7 @@ def main():
         if len(final["audit"]) != 6:
             raise AssertionError("Simulation or retry introduced a mutation")
     print(f"{len(fixture['sequence'])} proposed success examples match the local engine.")
-    print("HTTP validation and authentication remain unimplemented/unverified.")
+    print("This checker tests the model only; run the HTTP suite for validation and authentication.")
 
 
 if __name__ == "__main__":
