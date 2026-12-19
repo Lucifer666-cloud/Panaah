@@ -5,6 +5,7 @@ import { ExerciseConnection } from '../components/ExerciseConnection'
 import { ExerciseIncidentReview } from '../components/ExerciseIncidentReview'
 import { ExerciseClosures } from '../components/ExerciseClosures'
 import { ExerciseProposals } from '../components/ExerciseProposals'
+import { ExerciseSimulationLab } from '../components/ExerciseSimulationLab'
 import { IncidentPanel } from '../components/IncidentPanel'
 import { NetworkMap } from '../components/NetworkMap'
 import { RescuePlanPanel } from '../components/RescuePlanPanel'
@@ -94,7 +95,7 @@ function AppContent() {
 
   return <ApplicationLayout refreshedAt={refreshedAt} activePage={activePage} onNavigate={navigate}>
     {loadError ? <div className="load-state error-state"><span className="summary-icon amber"><Icon name="alert" /></span><div><h2>Scenario data unavailable</h2><p>{loadError}. Check that Vite is serving both public JSON fixtures.</p></div></div> : !data ? <div className="load-state"><span className="loading-ring" /><div><h2>Loading exercise scenario</h2><p>Reading local scenario and simulation fixtures…</p></div></div> : <>
-      {!['mission-control', 'incidents', 'rescue-operations'].includes(activePage) && exercise.mode === 'exercise' && <p className="operating-note" role="status">This page still displays fixture demo data. Return to Mission Control to change the data source.</p>}
+      {!['mission-control', 'incidents', 'rescue-operations', 'simulation-lab'].includes(activePage) && exercise.mode === 'exercise' && <p className="operating-note" role="status">This page still displays fixture demo data. Return to Mission Control to change the data source.</p>}
       {activePage === 'mission-control' && <ExerciseConnection />}
       {activePage === 'mission-control' && exercise.mode === 'exercise' && exercise.snapshot && <>
         <section className="intro-row"><div><div className="eyebrow intro-eyebrow">EXERCISE STATE</div><h2>Mission Control</h2><p>{exercise.stale ? 'Last confirmed snapshot · stale' : 'Confirmed exercise snapshot'}</p></div><div className="intro-revision"><span>EXERCISE REVISION</span><b>R{exercise.revision}</b><small>{exercise.status}</small></div></section>
@@ -128,7 +129,9 @@ function AppContent() {
       {activePage === 'rescue-operations' && (exercise.mode === 'exercise'
         ? <><ExerciseProposals key={exercise.revision ?? 'none'} /><ExerciseClosures key={`closures-${exercise.revision ?? 'none'}`} /></>
         : <RescueOperationsPage cases={data.cases} caseIndex={operationsSelection.caseIndex} planIndex={operationsSelection.planIndex} onSelectionChange={selectOperation} onPlanSelect={selectOperationPlan} onViewMap={(caseIndex, planIndex) => navigateToMap({ caseIndex, planIndex })} />)}
-      {activePage === 'simulation-lab' && <SimulationLabPage scenario={data.scenario} cases={data.cases} />}
+      {activePage === 'simulation-lab' && (exercise.mode === 'exercise'
+        ? <ExerciseSimulationLab snapshot={exercise.snapshot} current={exercise.status === 'connected' && !exercise.stale} />
+        : <SimulationLabPage scenario={data.scenario} cases={data.cases} />)}
       {activePage === 'activity-timeline' && <ActivityTimelinePage />}
       {activePage === 'exercise-reports' && <ExerciseReportsPage scenario={data.scenario} cases={data.cases} caseIndex={operationsSelection.caseIndex} planIndex={operationsSelection.planIndex} />}
     </>}

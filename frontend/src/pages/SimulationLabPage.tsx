@@ -4,7 +4,6 @@ import { InteractiveNetworkCanvas } from '../components/InteractiveNetworkCanvas
 import { edgeIsClosed } from '../components/networkMapModel'
 import { fixtureCaseLabels } from '../services/fixtures'
 import type { FixtureCase, Plan, Scenario, SimulationResult } from '../types'
-import { useActivityStore } from '../services/activityStore'
 
 interface Configuration {
   closed: string[]
@@ -49,7 +48,6 @@ export function SimulationLabPage({ scenario, cases }: { scenario: Scenario; cas
   const [comparedCases, setComparedCases] = useState<number[]>([0, 1])
   const [selectedNode, setSelectedNode] = useState<string | null>(null)
   const [selectedRoad, setSelectedRoad] = useState<string | null>(null)
-  const { addEvent } = useActivityStore()
 
   const exactCaseIndex = useMemo(() => cases.findIndex(item => matches(config, item)), [cases, config])
   const exactCase = exactCaseIndex >= 0 ? cases[exactCaseIndex] : null
@@ -71,7 +69,6 @@ export function SimulationLabPage({ scenario, cases }: { scenario: Scenario; cas
   function selectCase(index: number) {
     setSelectedCase(index)
     updateConfig(configurationFor(cases[index], scenario))
-    addEvent({ category: 'scenario-selection', title: 'Selected a Simulation Lab case', description: fixtureCaseLabels[index] ?? `Case ${index + 1}` })
   }
 
   function toggleRoad(from: string, to: string) {
@@ -80,11 +77,9 @@ export function SimulationLabPage({ scenario, cases }: { scenario: Scenario; cas
       ? config.closed.filter(item => !edgeIsClosed([item], from, to))
       : [...config.closed, key]
     updateConfig({ ...config, closed })
-    addEvent({ category: 'road-state-change', title: closed.some(item => edgeIsClosed([item], from, to)) ? 'Closed a road in Simulation Lab' : 'Reopened a road in Simulation Lab', description: `${from} — ${to}`, details: 'Local what-if configuration only; no route was recalculated.' })
   }
 
   function reset() {
-    addEvent({ category: 'scenario-selection', title: 'Reset Simulation Lab to baseline', description: 'Restored the supplied baseline fixture configuration.' })
     setSelectedCase(0)
     setConfig(configurationFor(cases[0], scenario))
     setHasRun(true)
@@ -99,14 +94,9 @@ export function SimulationLabPage({ scenario, cases }: { scenario: Scenario; cas
     setComparedCases(current => current.includes(index)
       ? (current.length > 1 ? current.filter(value => value !== index) : current)
       : [...current, index].sort((a, b) => a - b))
-    addEvent({ category: 'scenario-comparison', title: 'Updated fixture comparison selection', description: fixtureCaseLabels[index] ?? `Case ${index + 1}` })
   }
 
   function runFixtureComparison() {
-    const description = exactCaseIndex >= 0
-      ? `Matched ${fixtureCaseLabels[exactCaseIndex] ?? `Case ${exactCaseIndex + 1}`} from cases.json.`
-      : 'Configuration did not match a supplied result; left unevaluated.'
-    addEvent({ category: 'simulation-execution', title: 'Ran Simulation Lab fixture check', description, details: 'Fixture lookup only; no arbitrary route calculation was performed.' })
     setHasRun(true)
   }
 
@@ -126,9 +116,9 @@ export function SimulationLabPage({ scenario, cases }: { scenario: Scenario; cas
         <div className="simulation-control-group"><label htmlFor="simulation-case">Start from a supplied case</label><select id="simulation-case" value={selectedCase} onChange={event => selectCase(Number(event.target.value))}>{cases.map((item, index) => <option key={index} value={index}>{fixtureCaseLabels[index] ?? `Case ${index + 1}`} · {item.output.covered}/{item.output.people}</option>)}</select><small>Choosing a case loads its exact fixture configuration and result.</small></div>
         <div className="simulation-control-group"><div className="simulation-group-title">Road state <small>Click a road on the map or use these controls</small></div><div className="simulation-road-toggles">{scenario.edges.map(([from, to, minutes], index) => { const closed = edgeIsClosed(config.closed, from, to); return <label className={`simulation-toggle-row ${closed ? 'road-is-closed' : ''}`} key={`${from}-${to}`}><input type="checkbox" checked={closed} onChange={() => toggleRoad(from, to)} aria-label={`Road ${from} to ${to} is closed`} /><span className="toggle-track"/><span className="simulation-toggle-copy"><b>{roadLabels[index]}</b><small>{minutes} fixture min</small></span><em>{closed ? 'CLOSED' : 'OPEN'}</em></label>})}</div></div>
         <div className="simulation-control-group"><div className="simulation-group-title">Other fixture-supported changes</div>
-          <label className="simulation-toggle-row"><input type="checkbox" checked={config.removedTeam === 'Alpha'} onChange={event => { const removedTeam = event.target.checked ? 'Alpha' : null; updateConfig({ ...config, removedTeam }); addEvent({ category: 'scenario-selection', title: 'Changed fixture team configuration', description: removedTeam ? 'Alpha removed from the what-if setup.' : 'Alpha restored in the what-if setup.' }) }} /><span className="toggle-track"/><span className="simulation-toggle-copy"><b>Remove Alpha from this case</b><small>Only Alpha removal is represented in the supplied fixtures.</small></span></label>
-          <label className="simulation-toggle-row"><input type="checkbox" checked={config.temporaryRefuge} onChange={event => { updateConfig({ ...config, temporaryRefuge: event.target.checked }); addEvent({ category: 'scenario-selection', title: 'Changed temporary refuge option', description: event.target.checked ? 'Temporary J option enabled in the what-if setup.' : 'Temporary J option disabled in the what-if setup.' }) }} /><span className="toggle-track"/><span className="simulation-toggle-copy"><b>Include Temporary J option</b><small>Available only in the supplied “Open refuge J” case.</small></span></label>
-          <label className="simulation-control-label" htmlFor="simulation-people">Travellers in fixture case</label><select id="simulation-people" value={config.people} onChange={event => { const people = Number(event.target.value); updateConfig({ ...config, people }); addEvent({ category: 'scenario-selection', title: 'Changed traveller count in what-if setup', description: `${people} travellers (supplied fixture value).` }) }}><option value={5}>5 · baseline fixture</option><option value={11}>11 · supplied high-demand fixture</option></select><small>Only the fixture counts 5 and 11 are represented.</small>
+          <label className="simulation-toggle-row"><input type="checkbox" checked={config.removedTeam === 'Alpha'} onChange={event => { const removedTeam = event.target.checked ? 'Alpha' : null; updateConfig({ ...config, removedTeam }); }} /><span className="toggle-track"/><span className="simulation-toggle-copy"><b>Remove Alpha from this case</b><small>Only Alpha removal is represented in the supplied fixtures.</small></span></label>
+          <label className="simulation-toggle-row"><input type="checkbox" checked={config.temporaryRefuge} onChange={event => { updateConfig({ ...config, temporaryRefuge: event.target.checked }); }} /><span className="toggle-track"/><span className="simulation-toggle-copy"><b>Include Temporary J option</b><small>Available only in the supplied “Open refuge J” case.</small></span></label>
+          <label className="simulation-control-label" htmlFor="simulation-people">Travellers in fixture case</label><select id="simulation-people" value={config.people} onChange={event => { const people = Number(event.target.value); updateConfig({ ...config, people }); }}><option value={5}>5 · baseline fixture</option><option value={11}>11 · supplied high-demand fixture</option></select><small>Only the fixture counts 5 and 11 are represented.</small>
         </div>
         <div className="simulation-control-actions"><button type="button" className="button-primary" onClick={runFixtureComparison}><Icon name="flask" size={15}/> Run fixture comparison</button><button type="button" className="button-secondary simulation-reset" onClick={reset}><Icon name="refresh" size={14}/> Reset to baseline</button></div>
         <p className="simulation-local-note">Edits are held in this page only. They do not change fixture files or other pages.</p>
@@ -137,11 +127,11 @@ export function SimulationLabPage({ scenario, cases }: { scenario: Scenario; cas
       <section className="panel simulation-map-panel" aria-labelledby="sim-map-title">
         <div className="panel-heading"><div><div className="eyebrow">NETWORK PREVIEW</div><h3 id="sim-map-title">Exercise network</h3></div><span className={`route-availability ${exactCase ? 'is-available' : 'is-unavailable'}`}><i/>{exactCase ? `Matches ${fixtureCaseLabels[exactCaseIndex]}` : 'Unevaluated configuration'}</span></div>
         <div className="simulation-map-instructions"><span>Click any road to toggle its state.</span><span>{scenario.edges.length} fixture roads</span></div>
-        <div className="explorer-map-viewport simulation-map-viewport"><InteractiveNetworkCanvas scenario={scenario} result={canvasResult} plan={resultPlan} zoom={1} selectedNode={selectedNode} selectedRoad={selectedRoad} onNodeSelect={node => { setSelectedNode(node); setSelectedRoad(null); addEvent({ category: 'node-selection', title: 'Inspected a Simulation Lab node', description: `Node ${node} in the exercise network.` }) }} onRoadSelect={key => { const edge = scenario.edges.find(([from, to]) => `${from}-${to}` === key || `${to}-${from}` === key); if (edge) { toggleRoad(edge[0], edge[1]); setSelectedRoad(key) } }} /></div>
+        <div className="explorer-map-viewport simulation-map-viewport"><InteractiveNetworkCanvas scenario={scenario} result={canvasResult} plan={resultPlan} zoom={1} selectedNode={selectedNode} selectedRoad={selectedRoad} onNodeSelect={node => { setSelectedNode(node); setSelectedRoad(null); }} onRoadSelect={key => { const edge = scenario.edges.find(([from, to]) => `${from}-${to}` === key || `${to}-${from}` === key); if (edge) { toggleRoad(edge[0], edge[1]); setSelectedRoad(key) } }} /></div>
         <div className="explorer-legend simulation-legend"><span><i className="legend-line open"/>Open road</span><span><i className="legend-line closed"/>Closed road</span><span><i className="legend-line route"/>Fixture plan route</span><span>Map uses supplied schematic only</span></div>
         {selectedNode && <p className="simulation-map-detail">Selected node: <b>{selectedNode}</b> · Node attributes remain as provided in the exercise scenario.</p>}
         <div className="simulation-route-picker"><label htmlFor="sim-destination">Explore plans by destination</label><select id="sim-destination" value={destinationFilter} onChange={event => { setDestinationFilter(event.target.value); setSelectedPlanKey(null) }}><option value="all">All destinations in matching fixture</option>{[...scenario.refuges.map(item => item.id), ...(cases.some(item => item.output.plans.some(plan => plan.refuge === 'Temporary J')) ? ['Temporary J'] : [])].map(value => <option key={value} value={value}>{value}</option>)}</select>
-          {exactCase && hasRun ? <div className="simulation-destination-plans">{visiblePlans.length ? visiblePlans.map((plan, index) => { const key = `${plan.team}-${plan.refuge}-${index}`; return <button type="button" key={key} aria-pressed={(selectedPlan?.team === plan.team && selectedPlan?.refuge === plan.refuge && selectedPlan?.minutes === plan.minutes)} className={`simulation-plan-chip ${selectedPlan?.team === plan.team && selectedPlan?.refuge === plan.refuge && selectedPlan?.minutes === plan.minutes ? 'selected' : ''}`} onClick={() => { setSelectedPlanKey(key); addEvent({ category: 'rescue-plan-selection', title: 'Selected a Simulation Lab fixture plan', description: `${plan.team} → ${plan.refuge} · ${plan.minutes} simulated min`, details: `Route: ${plan.path.join(' → ')}` }) }}><span>{plan.team} → {plan.refuge}</span><b>{plan.minutes} min</b></button> }) : <p className="simulation-muted">No plans for this destination in the matched case.</p>}</div> : <p className="simulation-muted">Destination options appear when the configuration matches an evaluated fixture.</p>}
+          {exactCase && hasRun ? <div className="simulation-destination-plans">{visiblePlans.length ? visiblePlans.map((plan, index) => { const key = `${plan.team}-${plan.refuge}-${index}`; return <button type="button" key={key} aria-pressed={(selectedPlan?.team === plan.team && selectedPlan?.refuge === plan.refuge && selectedPlan?.minutes === plan.minutes)} className={`simulation-plan-chip ${selectedPlan?.team === plan.team && selectedPlan?.refuge === plan.refuge && selectedPlan?.minutes === plan.minutes ? 'selected' : ''}`} onClick={() => { setSelectedPlanKey(key); }}><span>{plan.team} → {plan.refuge}</span><b>{plan.minutes} min</b></button> }) : <p className="simulation-muted">No plans for this destination in the matched case.</p>}</div> : <p className="simulation-muted">Destination options appear when the configuration matches an evaluated fixture.</p>}
         </div>
       </section>
 
