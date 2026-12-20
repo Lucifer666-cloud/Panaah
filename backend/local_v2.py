@@ -14,7 +14,7 @@ import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-from api_v2 import MAX_BODY, ROUTES, InvalidInput, decode_json, dispatch, error
+from api_v2 import CORS_HEADERS, MAX_BODY, ROUTES, InvalidInput, decode_json, dispatch, error
 from storage import StoredSession
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -108,7 +108,7 @@ class LocalV2(BaseHTTPRequestHandler):
         if self.headers.get_all("Origin", []) == [self.server.origin]:
             self.send_header("Access-Control-Allow-Origin", self.server.origin)
             self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
-            self.send_header("Access-Control-Allow-Headers", "Authorization, Content-Type")
+            self.send_header("Access-Control-Allow-Headers", ", ".join(CORS_HEADERS))
         if allow:
             self.send_header("Allow", allow)
         if status == 401:
@@ -185,7 +185,8 @@ class LocalV2(BaseHTTPRequestHandler):
         if requested != ROUTES[path]:
             return self._fail(405, ROUTES[path] + ", OPTIONS")
         headers = self._single("Access-Control-Request-Headers") or ""
-        if any(name.strip().lower() not in {"authorization", "content-type"}
+        allowed = {name.lower() for name in CORS_HEADERS}
+        if any(name.strip().lower() not in allowed
                for name in headers.split(",") if name.strip()):
             return self._fail(403)
         self._body(required=False)

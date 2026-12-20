@@ -369,4 +369,122 @@ Complete live backend deployment and integration QA.
 Perform an optional authorized Bedrock demonstration
 if model and credit availability permit.
 
+## 19 December — Frontend integration CORS hotfix
 
+Branch: feat/integration-cors
+Base: 039deb5
+Dependency: PR #7
+
+Issue:
+Mission Control browser preflight rejected Idempotency-Key,
+preventing authenticated v2 POST requests.
+
+Implemented:
+- Shared case-insensitive CORS header allowlist
+- Idempotency-Key transport compatibility
+- Local HTTP and cloud API Gateway configuration parity
+- Browser-style lifecycle regression tests
+
+Verification:
+- Local HTTP suite: 14 passed
+- Cloud adapter suite: 12 passed
+- Full backend regression: 73 passed
+- Contract examples: 17 passed
+- All infrastructure builds: passed
+
+Contract:
+Additive CORS compatibility only.
+JSON requestId/eventId remain authoritative.
+Authorization and revision guards unchanged.
+
+Cloud status:
+$25 credits reported received.
+Live deployment and billing checks pending.
+
+Next:
+Suhani to verify browser R2-R7 lifecycle.
+Proceed with controlled AWS deployment after cost checks.
+
+
+## 20 December — A4.3 Cloud deployment
+
+Region: ap-south-1
+Stack: panaah-v2-exercise
+
+Verified:
+- Deployment artifact resolved after S3 prefix correction
+- DynamoDB exercise-v2 initialized at R1
+- Anonymous API request rejected with HTTP 401
+- Cloud CORS preflight passed with HTTP 204
+- Non-coordinator denied
+- Coordinator access accepted
+- Invalid mutation rejected
+- Exercise revision remains R1
+
+Next:
+Cloud frontend integration and Amplify deployment.
+## 20 December — A4.3 Cloud deployment and authentication
+
+Cloud region: ap-south-1
+Stack: panaah-v2-exercise
+
+Verified:
+- AWS backend deployed.
+- DynamoDB exercise-v2 item initialized at R1.
+- Unauthenticated state request rejected with HTTP 401.
+- Cloud CORS preflight returned HTTP 204.
+- Authorization, Content-Type and Idempotency-Key permitted.
+- Cognito coordinator access token accepted with HTTP 200.
+- ID token rejected with HTTP 403.
+- Invalid mutation rejected with HTTP 400.
+- Operational state preserved at R1.
+
+Local verification:
+- 73 backend tests passed.
+- 17 reference contract examples passed.
+
+Limitations:
+- Complete authenticated cloud lifecycle not yet exercised.
+- Amplify hosting and hosted browser integration pending.
+- Live Bedrock invocation not yet verified.
+- Synthetic exercise only; no real dispatch or rescue.
+
+Next:
+- Coordinate Cognito frontend authentication with Suhani.
+- Verify cloud connection from the browser.
+- Deploy frontend to Amplify.
+- Execute and record the full R1-R7 exercise.
+
+## 20 December — Amplify hosting and CORS integration
+
+Backend branch: feat/integration-cors
+Previously confirmed commit: 0e0789a
+
+Verified:
+- Amplify production frontend deployed.
+- Resolved nested static asset HTTP 404 errors.
+- All five required static files return HTTP 200.
+- Hosted frontend renders successfully.
+- Updated backend CORS to the exact Amplify HTTPS origin.
+- Cloud CORS preflight returns HTTP 204.
+- Authorization, Content-Type and Idempotency-Key allowed.
+- Unauthenticated state access returns HTTP 401.
+
+Frontend URL:
+https://panaah-mission-control.amplify.app
+
+Corrected deployment artifact SHA-256:
+d993d7e4be5f331d36eb224d353e0b9cd59c62862d8342f056e6139ae96aae88
+
+Limitations:
+- Static asset relocation is a deployment workaround.
+- Reproducible source-level packaging correction assigned to Suhani.
+- Hosted authenticated lifecycle verification pending.
+- Final product-quality frontend polish in progress.
+- Live Sarathi Bedrock verification pending.
+
+Next:
+- Review and integrate stacked feature PRs.
+- Deploy polished frontend.
+- Verify and record the R1-R7 cloud exercise.
+- Complete documentation and submission.

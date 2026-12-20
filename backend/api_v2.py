@@ -25,6 +25,10 @@ FIELDS = {
     "/v2/simulate": {"revision", "edits"},
     "/v2/plans/status": {"planId", "status", "revision"},
 }
+# Browser transport allowlist, shared by loopback and API Gateway.
+# Idempotency-Key is accepted for UI compatibility only; requestId/eventId
+# in the validated JSON body remain the only persisted replay identifiers.
+CORS_HEADERS = ("Authorization", "Content-Type", "Idempotency-Key")
 MAX_BODY = 2048
 ERRORS = {
     400: ("INVALID_INPUT", "Check request against exercise contract v2."),

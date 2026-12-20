@@ -60,7 +60,9 @@ synthetic exercise, not production authentication. Access tokens last 15
 minutes. A frontend must handle token expiry and hold its access token in
 memory, never commit it, include it in a VITE build, share it in chat or write
 it to logs. Only one configured frontend origin is allowed; the local default
-is http://localhost:5173 (or explicitly select http://127.0.0.1:5173). API Gateway supplies CORS and automatic preflight.
+is http://localhost:5173 (or explicitly select http://127.0.0.1:5173). API Gateway supplies CORS and automatic preflight. Its exact header allowlist includes
+Authorization, Content-Type and optional Idempotency-Key (ignored for replay;
+requestId/eventId in the validated JSON body remain authoritative).
 There is no public default route. Cloud v2 success bodies use the agreed
 contract; gateway-generated authentication, routing and throttling errors can
 have a different envelope from application errors. Handle HTTP status before

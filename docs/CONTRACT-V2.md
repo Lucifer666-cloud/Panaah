@@ -25,9 +25,12 @@ never commit, log, embed in a Vite bundle, store in browser persistent
 storage or transmit to a hosted frontend. This is a local operator gate,
 not multi-user identity or production authentication.
 Browser CORS permits only the configured local development origin (default
-http://localhost:5173), allows Authorization and Content-Type, GET/POST
+http://localhost:5173), allows Authorization, Content-Type and the optional Idempotency-Key, GET/POST
 and OPTIONS (204 for an allowed preflight), and rejects other supplied origins. Non-browser local clients
 still require the token. No wildcard origin. CORS is not authentication.
+Idempotency-Key is accepted only for browser transport compatibility; it is
+ignored for replay semantics. The required requestId and eventId JSON fields
+remain authoritative. Review/status are not made idempotent by this header.
 
 A future AWS implementation may use the same paths and payloads only after
 Cognito JWT validation, coordinator authorization and transactional
