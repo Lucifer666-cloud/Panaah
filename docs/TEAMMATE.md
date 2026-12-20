@@ -1,37 +1,32 @@
 # TEAMMATE handoff
 
-Last confirmed commit and branch: `c4be702` (current base HEAD; frontend changes are uncommitted), `feat/mission-control`.
+## Branch
 
-Working features:
+`chore/ui-polish-amplify-root` is based on `330c4c1`. The UI changes are uncommitted.
 
-- Mission Control dashboard with sidebar navigation and summary cards.
-- Interactive Network Map with fixture nodes, roads, inspectors and route highlighting.
-- Incidents, Rescue Teams, Safe Havens and Rescue Operations pages.
-- Simulation Lab with fixture-based, isolated scenario controls.
-- Activity Timeline and Exercise Reports with CSV/PDF exports.
-- Fixture-based simulation checks, including stale-result handling after failed requests.
-- Existing shared `frontend/public/scenario.json` and `cases.json` preserved.
+## Frontend
 
-Test output:
+- Mission Control presents the network before the summary cards.
+- The header shows the exercise boundary and current source status.
+- Inputs and checkboxes use dark styling.
+- Simulation Lab uses clearer scenario labels.
+- Vite builds with a root-relative base for a ZIP rooted at `index.html`.
 
-- `npm.cmd ci` — passed.
-- `npm.cmd run build` — passed after frontend integration and stale-result fix (`tsc --noEmit` and Vite build).
-- `python -m unittest discover -s backend -v` — all 3 tests passed.
-- `python infra/build.py` — completed successfully.
-- `git diff --check` — no whitespace errors.
-- Browser smoke check — dashboard, styling and navigation confirmed working.
-- Backend API integration and end-to-end browser verification remain pending.
+## Verification
 
-Open PR / contract changes: No PR opened; no shared API contract changes.
+- TypeScript and the production build passed in `frontend`.
+- `git diff --check` passed.
+- A local static server returned 200 for the index, JavaScript and CSS.
+- The clean install in `frontend` failed because Windows denied removal of a locked binary. A clean install in an isolated copy succeeded. Dependencies were restored from the locked copy before the frontend build.
 
-Cloud status (sanitised): No cloud deployment performed; deployment status unverified.
+## Artifact
 
-Blocker / next action / dependency: Waiting for Yash to confirm backend readiness. Once confirmed, configure the frontend API base URL and verify `/health`, `/state`, `/simulate`, CORS and frontend-backend integration. No backend or shared fixture changes made by this teammate.
+`Panaah-Frontend-Polished.zip` is in Downloads outside the repository.
 
-Branch & base: feat/aws-cloud-auth-deploy off origin/feat/a3-5-mission-control-v2 (and the PR URL for feat/a3-5-mission-control-v2 once opened).
+- Size 120206 bytes
+- SHA-256 `10E7BACD692ACF3436C20C00455AD33A44A17C58B101F11CF514BC80F02C5620`
+- The ZIP root contains `index.html`, `assets/`, `cases.json` and `scenario.json`.
 
-Cognito & API config: ap-south-1, [https://rtnsdkglm7.execute-api.ap-south-1.amazonaws.com](https://rtnsdkglm7.execute-api.ap-south-1.amazonaws.com), AppClientId 1lja1bhpv4vus764vif3d639ma, USER_PASSWORD_AUTH, in-memory AccessToken only (no localStorage/sessionStorage, no IAM credentials).
+## Remaining work
 
-Public Vite env vars: VITE_AWS_REGION, VITE_CLOUD_API_BASE_URL, VITE_COGNITO_APP_CLIENT_ID.
-
-Verification & artifact: npx.cmd tsc --noEmit and npm.cmd run build passed (npm.cmd test had no test script in package.json), Panaah-Frontend-Deploy.zip (118554 bytes, SHA-256 starting FCE5352C4050F40280E8CBFD0A6518F8DE0A65783ED24A85A221A6F3...), and a note that live cloud mutations were not executed.
+Hosted cloud default and coordinator sign-in gating were left unchanged and still need implementation or confirmation. No AWS resources were changed and no live exercise requests were made. Browser verification remains pending.
