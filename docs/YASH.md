@@ -404,3 +404,53 @@ Live deployment and billing checks pending.
 Next:
 Suhani to verify browser R2-R7 lifecycle.
 Proceed with controlled AWS deployment after cost checks.
+
+
+## 20 December — A4.3 Cloud deployment
+
+Region: ap-south-1
+Stack: panaah-v2-exercise
+
+Verified:
+- Deployment artifact resolved after S3 prefix correction
+- DynamoDB exercise-v2 initialized at R1
+- Anonymous API request rejected with HTTP 401
+- Cloud CORS preflight passed with HTTP 204
+- Non-coordinator denied
+- Coordinator access accepted
+- Invalid mutation rejected
+- Exercise revision remains R1
+
+Next:
+Cloud frontend integration and Amplify deployment.
+## 20 December — A4.3 Cloud deployment and authentication
+
+Cloud region: ap-south-1
+Stack: panaah-v2-exercise
+
+Verified:
+- AWS backend deployed.
+- DynamoDB exercise-v2 item initialized at R1.
+- Unauthenticated state request rejected with HTTP 401.
+- Cloud CORS preflight returned HTTP 204.
+- Authorization, Content-Type and Idempotency-Key permitted.
+- Cognito coordinator access token accepted with HTTP 200.
+- ID token rejected with HTTP 403.
+- Invalid mutation rejected with HTTP 400.
+- Operational state preserved at R1.
+
+Local verification:
+- 73 backend tests passed.
+- 17 reference contract examples passed.
+
+Limitations:
+- Complete authenticated cloud lifecycle not yet exercised.
+- Amplify hosting and hosted browser integration pending.
+- Live Bedrock invocation not yet verified.
+- Synthetic exercise only; no real dispatch or rescue.
+
+Next:
+- Coordinate Cognito frontend authentication with Suhani.
+- Verify cloud connection from the browser.
+- Deploy frontend to Amplify.
+- Execute and record the full R1-R7 exercise.
