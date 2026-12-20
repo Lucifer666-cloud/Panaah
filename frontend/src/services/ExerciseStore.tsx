@@ -441,10 +441,16 @@ export function ExerciseStoreProvider({ children }: { children: ReactNode }) {
     [getIntentKey, refreshAfterConflict]
   )
 
-  const runSimulation = useCallback(
-    (req: V2SimulationRequest): Promise<SimulationResponse> => apiV2Client.simulate(req),
-    []
-  )
+  const runSimulation = useCallback(async (req: V2SimulationRequest): Promise<SimulationResponse> => {
+    try {
+      return await apiV2Client.simulate(req)
+    } catch (err) {
+      if (!(err instanceof V2ApiError) || [401, 403, 409, 503].includes(err.status)) {
+        dispatch({ type: 'failed', message: 'Simulation could not confirm the exercise state. Reconnect before retrying.' })
+      }
+      throw err
+    }
+  }, [])
 
   const value = useMemo(
     () => ({

@@ -5,11 +5,12 @@ import type { ExerciseSnapshot, SimulationEdits } from '../types/v2'
 
 type SimulationDelivery = { runId: number; result: V2Response<'simulate'> } | { runId: number; error: string }
 
-export function ExerciseSimulationLab({ snapshot, current, delivery, onPrepared }: {
+export function ExerciseSimulationLab({ snapshot, current, delivery, onPrepared, runSimulation }: {
   snapshot: ExerciseSnapshot | null
   current: boolean
   delivery?: SimulationDelivery
   onPrepared?: (runId: number, request: V2Request<'simulate'>) => void
+  runSimulation?: (request: V2Request<'simulate'>) => Promise<V2Response<'simulate'>>
 }) {
   const available = current && !!snapshot && ['REVIEWED', 'ASSIGNED'].includes(snapshot.incident.status)
   const revision = snapshot?.revision ?? null
@@ -31,14 +32,21 @@ export function ExerciseSimulationLab({ snapshot, current, delivery, onPrepared 
 
   function prepare(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    if (!available || revision === null || lab.revision !== revision || !lab.available) return
+    if (!available || revision === null || lab.revision !== revision || !lab.available || lab.pending) return
     if (people !== '' && (!Number.isInteger(Number(people)) || Number(people) < 1 || Number(people) > 100)) {
       setInputError('Enter a whole number from 1 to 100, or leave the current group size unchanged.')
       return
     }
     setInputError(null)
     dispatch({ type: 'prepare' })
-    onPrepared?.(lab.runId + 1, { revision, edits: { ...lab.edits, ...(lab.edits.close ? { close: [...lab.edits.close] } : {}) } })
+    const runId = lab.runId + 1
+    const request = { revision, edits: { ...lab.edits, ...(lab.edits.close ? { close: [...lab.edits.close] } : {}) } }
+    if (runSimulation) {
+      void runSimulation(request).then(
+        result => dispatch({ type: 'received', runId, result }),
+        error => dispatch({ type: 'failed', runId, message: error instanceof Error ? error.message : 'Simulation failed.' }),
+      )
+    } else onPrepared?.(runId, request)
   }
 
   function reset() {
@@ -79,13 +87,13 @@ export function ExerciseSimulationLab({ snapshot, current, delivery, onPrepared 
               </label>)}
             </div>
             <label className="simulation-toggle-row"><input type="checkbox" checked={lab.edits.openJ ?? false} onChange={event => edit({ ...lab.edits, openJ: event.target.checked })} /> Include hypothetical Temporary J</label>
-            <div className="simulation-control-actions"><button type="submit" className="button-primary" disabled={!!lab.pending}>Prepare simulation</button>{' '}
+            <div className="simulation-control-actions"><button type="submit" className="button-primary" disabled={!!lab.pending}>Run simulation</button>{' '}
               <button type="button" className="button-secondary" onClick={reset}>Reset</button></div>
           </fieldset>
         </form>
         {inputError && <p role="alert">{inputError}</p>}
         {lab.pending && <p role="status">Waiting for a simulation response at R{lab.pending.revision}.</p>}
-        {lab.pending && !onPrepared && <p>No simulation provider is connected in this checkpoint.</p>}
+        {lab.pending && !onPrepared && !runSimulation && <p>No simulation provider is connected in this checkpoint.</p>}
       </section>
       <section className="panel simulation-result-panel" aria-label="Hypothetical simulation result">
         <div className="panel-heading"><div><div className="eyebrow">SIMULATION ONLY</div><h3>Hypothetical result</h3></div></div>

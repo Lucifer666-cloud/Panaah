@@ -31,6 +31,6 @@ export function ApplicationLayout({ activePage, onNavigate, children }: { refres
     window.addEventListener('keydown', keydown)
     return () => window.removeEventListener('keydown', keydown)
   }, [navOpen])
-  const pageTitle: Record<PageId, string> = { 'mission-control': 'Mission Control', incidents: 'Incidents', 'network-map': 'Network Map', 'rescue-teams': 'Rescue Teams', 'safe-havens': 'Safe Havens', 'rescue-operations': 'Rescue Operations', 'simulation-lab': 'Simulation Lab', 'activity-timeline': 'Activity Timeline', 'exercise-reports': 'Exercise Reports' }
+  const pageTitle: Record<PageId, string> = { 'mission-control': 'Mission Control', incidents: 'Incidents', 'network-map': 'Network Map', 'rescue-teams': 'Rescue Teams', 'safe-havens': 'Safe Havens', 'rescue-operations': 'Rescue Operations', 'simulation-lab': 'Simulation Lab', 'activity-timeline': 'Activity Timeline', 'exercise-reports': 'Exercise Reports', sarathi: 'Sarathi' }
   return <div className={`app-shell ${navOpen ? '' : 'nav-collapsed'}`}><Sidebar open={navOpen} mobile={mobile} onClose={closeNav} onToggle={() => setNavOpen(value => !value)} menuRef={menuRef} activePage={activePage} onNavigate={page => { onNavigate(page); if (mobile) closeNav() }} /><div className="main-shell"><Topbar pageTitle={pageTitle[activePage]} sourceLabel={sourceLabel} /><main id={activePage} className="page-content">{children}<footer className="page-footer"><span>© PANAAH · WINTER CORRIDOR EXERCISE</span></footer></main></div></div>
 }

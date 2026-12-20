@@ -24,6 +24,7 @@ import { RescueOperationsPage } from '../pages/RescueOperationsPage'
 import { SimulationLabPage } from '../pages/SimulationLabPage'
 import { ActivityTimelinePage } from '../pages/ActivityTimelinePage'
 import { ExerciseReportsPage } from '../pages/ExerciseReportsPage'
+import { SarathiPage } from '../pages/SarathiPage'
 import { useActivityStore } from '../services/activityStore'
 import { ExerciseStoreProvider, useExerciseStore } from '../services/ExerciseStore'
 import { fixtureCaseLabels } from '../services/fixtures'
@@ -32,7 +33,7 @@ interface OperationsSelection { caseIndex: number; planIndex: number }
 type MapRequest = { focusNode?: string; caseIndex?: number; planIndex?: number }
 
 function pageTitle(page: PageId) {
-  const titles: Record<PageId, string> = { 'mission-control': 'Mission Control', incidents: 'Incidents', 'network-map': 'Network Map', 'rescue-teams': 'Rescue Teams', 'safe-havens': 'Safe Havens', 'rescue-operations': 'Rescue Operations', 'simulation-lab': 'Simulation Lab', 'activity-timeline': 'Activity Timeline', 'exercise-reports': 'Exercise Reports' }
+  const titles: Record<PageId, string> = { 'mission-control': 'Mission Control', incidents: 'Incidents', 'network-map': 'Network Map', 'rescue-teams': 'Rescue Teams', 'safe-havens': 'Safe Havens', 'rescue-operations': 'Rescue Operations', 'simulation-lab': 'Simulation Lab', 'activity-timeline': 'Activity Timeline', 'exercise-reports': 'Exercise Reports', sarathi: 'Sarathi' }
   return titles[page]
 }
 
@@ -148,8 +149,9 @@ function AppContent() {
         ? <div className="exercise-operations-stack"><ExerciseProposals key={exercise.revision ?? 'none'} /><ExerciseClosures key={`closures-${exercise.revision ?? 'none'}`} /><ExerciseAcknowledgements key={`ack-${exercise.revision ?? 'none'}`} /></div>
         : <RescueOperationsPage cases={fixtureData.cases} caseIndex={operationsSelection.caseIndex} planIndex={operationsSelection.planIndex} onSelectionChange={selectOperation} onPlanSelect={selectOperationPlan} onViewMap={(caseIndex, planIndex) => navigateToMap({ caseIndex, planIndex })} />)}
       {activePage === 'simulation-lab' && (exercise.mode === 'exercise'
-        ? <ExerciseSimulationLab snapshot={exercise.snapshot} current={exercise.status === 'connected' && !exercise.stale} />
+        ? <ExerciseSimulationLab snapshot={exercise.snapshot} current={exercise.status === 'connected' && !exercise.stale} runSimulation={exercise.runSimulation} />
         : <SimulationLabPage scenario={fixtureData.scenario} cases={fixtureData.cases} />)}
+      {activePage === 'sarathi' && <SarathiPage />}
       {activePage === 'activity-timeline' && (exercise.mode === 'exercise' ? <ExerciseAuditTimeline /> : <ActivityTimelinePage />)}
       {activePage === 'exercise-reports' && (exercise.mode === 'exercise' ? <ExerciseSnapshotReport /> : <ExerciseReportsPage scenario={fixtureData.scenario} cases={fixtureData.cases} caseIndex={operationsSelection.caseIndex} planIndex={operationsSelection.planIndex} />)}
     </>}

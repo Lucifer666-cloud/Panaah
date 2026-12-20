@@ -11,6 +11,7 @@ const links: { label: string; icon: IconName; page?: PageId }[] = [
   { label: 'Safe Havens', icon: 'home', page: 'safe-havens' },
   { label: 'Rescue Operations', icon: 'activity', page: 'rescue-operations' },
   { label: 'Simulation Lab', icon: 'flask', page: 'simulation-lab' },
+  { label: 'Sarathi', icon: 'shield', page: 'sarathi' },
   { label: 'Activity Timeline', icon: 'activity', page: 'activity-timeline' },
   { label: 'Exercise Reports', icon: 'grid', page: 'exercise-reports' },
 ]

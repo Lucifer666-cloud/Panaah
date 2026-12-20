@@ -1,0 +1,55 @@
+.sarathi-page { max-width: 1460px; margin: 0 auto; }
+.sarathi-header { display: flex; align-items: center; gap: 15px; margin: 10px 0 22px; }
+.sarathi-mark { display: grid; place-items: center; width: 54px; height: 54px; color: var(--cyan); background: #14353d; border: 1px solid #28515a; border-radius: 13px; flex: none; }
+.sarathi-header h2 { font-size: 28px; margin: 0; letter-spacing: -.5px; }
+.sarathi-header p { color: var(--muted); margin: 3px 0 0; font-size: 14px; }
+.sarathi-header .resource-exercise-badge { margin-left: auto; flex: none; }
+.sarathi-source { display: flex; align-items: center; gap: 16px; justify-content: space-between; padding: 15px 18px; margin-bottom: 16px; border: 1px solid var(--line); background: var(--panel); border-radius: 12px; }
+.sarathi-source p { margin: 9px 0 0; color: var(--muted); font-size: 13px; }
+.sarathi-tabs { display: flex; flex-wrap: wrap; gap: 7px; }
+.sarathi-tabs button { background: #182631; border: 1px solid #314353; padding: 8px 13px; border-radius: 7px; font-size: 13px; cursor: pointer; }
+.sarathi-tabs button[aria-pressed=true] { color: #8ee6d9; background: #193942; border-color: #34666c; }
+.sarathi-status { font-size: 12px; font-weight: 600; color: var(--amber); padding: 7px 10px; background: #27251f; border: 1px solid #4b4130; border-radius: 7px; text-align: center; }
+.sarathi-status.is-ready { color: var(--green); background: #163029; border-color: #2b5447; }
+.sarathi-workspace { display: grid; grid-template-columns: minmax(275px, 0.82fr) minmax(0, 1.65fr); gap: 16px; align-items: start; }
+.sarathi-questions, .sarathi-response { min-width: 0; }
+.sarathi-question-list { padding: 6px 13px 14px; }
+.sarathi-question-list h4 { font-size: 12px; text-transform: uppercase; letter-spacing: .7px; color: var(--muted); margin: 15px 6px 7px; }
+.sarathi-question-list button { width: 100%; margin: 3px 0; background: #14222d; border: 1px solid #273b48; color: var(--text); text-align: left; display: flex; justify-content: space-between; align-items: center; gap: 7px; padding: 11px 12px; border-radius: 8px; cursor: pointer; }
+.sarathi-question-list button b { font-size: 13px; line-height: 1.35; font-weight: 600; display: block; }
+.sarathi-question-list button small { font-size: 12px; color: var(--muted); display: block; margin-top: 3px; line-height: 1.3; }
+.sarathi-question-list button svg { flex: none; color: var(--cyan); }
+.sarathi-question-list button:hover:not(:disabled), .sarathi-question-list button.selected { background: #1a393f; border-color: #397079; }
+.sarathi-question-list button:disabled { opacity: .6; cursor: not-allowed; }
+.sarathi-response { min-height: 500px; }
+.sarathi-response-body { padding: 20px; min-width: 0; }
+.sarathi-user-question { margin: 0 0 22px auto; padding: 13px 17px; border-radius: 11px 11px 3px 11px; background: #1b3b44; border: 1px solid #325d66; width: fit-content; max-width: 95%; color: #d5f0ec; font-size: 14px; }
+.sarathi-answer-meta { display: flex; flex-wrap: wrap; gap: 7px; color: #97d6ca; margin-bottom: 12px; }
+.sarathi-answer-meta span { background: #153339; border: 1px solid #2b4d54; border-radius: 6px; padding: 3px 8px; font-size: 12px; }
+.sarathi-answer { font-size: 20px; font-weight: 600; margin: 0 0 18px; line-height: 1.4; }
+.sarathi-metrics { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 9px; margin: 15px 0; }
+.sarathi-metrics > div { min-width: 0; border: 1px solid #2a3b49; padding: 13px; border-radius: 9px; background: #162630; }
+.sarathi-metrics span, .sarathi-route > div:first-child span { display: block; font-size: 12px; color: var(--muted); margin-bottom: 5px; }
+.sarathi-metrics strong { display: block; font-size: clamp(16px,2.1vw,25px); overflow-wrap: anywhere; }
+.sarathi-good { color: var(--green); }.sarathi-warn { color: var(--amber); }
+.sarathi-route { padding: 14px; border: 1px solid #2d5356; background: #142a31; border-radius: 9px; margin: 13px 0; }
+.sarathi-route > div:first-child b { color: #a3e7d9; font-size: 18px; }
+.sarathi-route p { color: var(--muted); font-size: 13px; margin: 6px 0 0; }
+.sarathi-path { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; }
+.sarathi-path > span { display: flex; align-items: center; gap: 8px; color: var(--cyan); }
+.sarathi-path b { border: 1px solid #34535b; background: #183b42; border-radius: 7px; min-width: 30px; text-align: center; padding: 6px; font-size: 13px; }
+.sarathi-no-plan { display: flex; align-items: center; gap: 8px; border-radius: 8px; border: 1px solid #5c4140; padding: 12px; color: #ffa6a7; background: #34262a; }
+.sarathi-caption { font-size: 12px; color: var(--muted); }
+.sarathi-response details { border-top: 1px solid var(--line); padding: 10px 0; color: var(--muted); font-size: 13px; }
+.sarathi-response summary { cursor: pointer; color: var(--text); }
+.sarathi-response details p { padding-left: 10px; }
+.sarathi-proof { display: flex; gap: 10px; color: var(--cyan); align-items: flex-start; padding: 13px 0 0; margin-top: 20px; border-top: 1px solid var(--line); }
+.sarathi-proof svg { flex: none; }.sarathi-proof b { font-size: 13px; }.sarathi-proof p { font-size: 12px; color: var(--muted); margin: 4px 0 0; }
+.sarathi-resource-list h4 { margin: 14px 0 8px; color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .6px; }
+.sarathi-resource-list > div { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; border-bottom: 1px solid var(--line); padding: 10px 0; font-size: 13px; }
+.sarathi-resource-list span { color: var(--muted); }
+.sarathi-empty { display: grid; justify-items: center; text-align: center; align-content: center; min-height: 350px; color: var(--muted); }
+.sarathi-empty svg { color: var(--cyan); }.sarathi-empty h3 { margin: 12px 0 0; color: var(--text); }.sarathi-empty p { font-size: 14px; max-width: 350px; }
+.sarathi-wait { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 14px; }
+@media(max-width:900px) { .sarathi-workspace { grid-template-columns: 1fr; }.sarathi-source { align-items: flex-start; flex-direction: column; }.sarathi-response { min-height: 350px; } }
+@media(max-width:560px) { .sarathi-header { flex-wrap: wrap; }.sarathi-header .resource-exercise-badge { margin-left: 0; }.sarathi-response-body { padding: 13px; }.sarathi-metrics { grid-template-columns: 1fr; }.sarathi-question-list button { min-height: 48px; } }

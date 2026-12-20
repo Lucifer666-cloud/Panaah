@@ -48,7 +48,7 @@ export interface FixtureBundle {
   cases: FixtureCase[]
 }
 
-export type PageId = 'mission-control' | 'incidents' | 'network-map' | 'rescue-teams' | 'safe-havens' | 'rescue-operations' | 'simulation-lab' | 'activity-timeline' | 'exercise-reports'
+export type PageId = 'mission-control' | 'incidents' | 'network-map' | 'rescue-teams' | 'safe-havens' | 'rescue-operations' | 'simulation-lab' | 'activity-timeline' | 'exercise-reports' | 'sarathi'
 
 export interface MapPagePreset {
   token: number
