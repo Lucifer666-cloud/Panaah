@@ -50,11 +50,11 @@ export function ExerciseSimulationLab({ snapshot, current, delivery, onPrepared 
   const result = lab.result
   const stale = lab.stale || (!!result && (!available || result.revision !== revision))
   return <div className="simulation-page">
-    <header className="resource-page-intro"><div><div className="eyebrow intro-eyebrow">WHAT-IF WORKSPACE</div><h2>Simulation Lab</h2><p>Hypothetical changes to the confirmed exercise snapshot.</p></div><span className="resource-exercise-badge">EXERCISE ONLY</span></header>
+    <header className="resource-page-intro"><div><div className="eyebrow intro-eyebrow">SIMULATION ONLY</div><h2>Simulation Lab</h2><p>Explore hypothetical changes to the confirmed snapshot.</p></div><span className="resource-exercise-badge">EXERCISE ONLY</span></header>
     <div className="simulation-scope-note">Simulation results never change the exercise, reservations or prepared operations.</div>
     <div className="simulation-workspace">
       <section className="panel simulation-config" aria-label="Hypothetical configuration">
-        <div className="panel-heading"><div><div className="eyebrow">CONFIGURATION</div><h3>What-if edits</h3></div></div>
+        <div className="panel-heading"><div><div className="eyebrow">CONFIGURATION</div><h3>Scenario inputs</h3></div></div>
         {!available ? <p className="simulation-lock-note" role="status">{snapshot && !current ? 'The exercise snapshot is stale. Refresh it before preparing a simulation.' : 'A current REVIEWED or ASSIGNED exercise is required.'}</p> : null}
         <form onSubmit={prepare} noValidate>
           <fieldset className="simulation-exercise-fields" disabled={!available}>

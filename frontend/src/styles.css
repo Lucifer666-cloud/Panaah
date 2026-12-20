@@ -1105,3 +1105,41 @@ button {
     margin-inline-start: 56px;
   }
 }
+
+/* Exercise workspace presentation */
+.topbar .exercise-pill {
+  display: inline-flex;
+  color: #efd69f;
+  background: #30291d;
+  border-color: #665232;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .6px;
+}
+
+.mission-dashboard-grid {
+  margin-bottom: 22px;
+}
+
+input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
+select,
+textarea {
+  color-scheme: dark;
+  background-color: #15232d;
+  color: #e0e9ed;
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+  color-scheme: dark;
+  accent-color: #55cbbb;
+}
+
+.simulation-page .simulation-scope-note {
+  line-height: 1.5;
+}
+
+.activity-page .timeline-detail,
+.activity-page .timeline-list {
+  min-width: 0;
+}

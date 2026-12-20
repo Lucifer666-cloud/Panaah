@@ -117,6 +117,11 @@ function AppContent() {
       {activePage === 'mission-control' && <ExerciseConnection />}
       {activePage === 'mission-control' && exercise.mode === 'exercise' && exercise.snapshot && <>
         <section className="intro-row mission-overview"><div><div className="eyebrow intro-eyebrow">EXERCISE STATE</div><h2>Mission Control</h2><p>{exercise.stale ? 'Last confirmed snapshot · stale' : 'Confirmed exercise snapshot'}</p></div><div className="intro-revision"><span>EXERCISE REVISION</span><b>R{exercise.revision}</b><small>{exercise.status}</small></div></section>
+        <div className="dashboard-grid mission-dashboard-grid"><NetworkMap scenario={exercise.snapshot} plan={exercise.snapshot.plan} source="exercise" />
+          <section className="panel confirmed-plan-card"><div className="panel-heading"><div><div className="eyebrow">CONFIRMED SNAPSHOT</div><h2>Exercise plan</h2></div></div>
+            <div className="confirmed-plan-body">{exercise.snapshot.plan ? <><p className="confirmed-plan-name">{exercise.snapshot.plan.team} &middot; {exercise.snapshot.plan.refuge}</p><p className="confirmed-plan-meta">{exercise.snapshot.plan.status} &middot; {exercise.snapshot.plan.minutes} simulated min</p><p className="confirmed-plan-route"><code>{exercise.snapshot.plan.path.join(' → ')}</code></p></> : <p>No approved plan in this snapshot.</p>}</div>
+          </section>
+        </div>
         <section className="summary-grid mission-kpis" aria-label="Exercise summary">
           {[
             ['Incident status', exercise.snapshot.incident.status],
@@ -125,17 +130,12 @@ function AppContent() {
             ['Free refuge places', exercise.snapshot.refuges.reduce((sum, refuge) => sum + refuge.free, 0)],
           ].map(([label, value]) => <article className="summary-card" key={label}><div className="summary-copy"><span>{label}</span><div className="summary-value">{value}</div></div></article>)}
         </section>
-        <div className="dashboard-grid mission-dashboard-grid"><NetworkMap scenario={exercise.snapshot} plan={exercise.snapshot.plan} source="exercise" />
-          <section className="panel confirmed-plan-card"><div className="panel-heading"><div><div className="eyebrow">CONFIRMED SNAPSHOT</div><h2>Exercise plan</h2></div></div>
-            <div className="confirmed-plan-body">{exercise.snapshot.plan ? <><p className="confirmed-plan-name">{exercise.snapshot.plan.team} &middot; {exercise.snapshot.plan.refuge}</p><p className="confirmed-plan-meta">{exercise.snapshot.plan.status} &middot; {exercise.snapshot.plan.minutes} simulated min</p><p className="confirmed-plan-route"><code>{exercise.snapshot.plan.path.join(' → ')}</code></p></> : <p>No approved plan in this snapshot.</p>}</div>
-          </section>
-        </div>
       </>}
       {activePage === 'mission-control' && exercise.mode === 'exercise' && !exercise.snapshot && <p className="operating-note">Exercise dashboard is waiting for a confirmed snapshot.</p>}
       {import.meta.env.DEV && activePage === 'mission-control' && exercise.mode === 'fixtures' && <>
         <section className="intro-row mission-overview"><div><div className="eyebrow intro-eyebrow">OPERATIONS OVERVIEW <span className="live-pip" /> FIXTURE MODE</div><h2>Good evening, Coordinator</h2><p>Situation overview for the winter corridor exercise.</p></div><div className="intro-revision"><span>SCENARIO REVISION</span><b>R{fixtureData.scenario.revision}</b><small>Local exercise state</small></div></section>
-        <SummaryCards scenario={fixtureData.scenario} />
         <div className="dashboard-grid mission-dashboard-grid"><NetworkMap scenario={fixtureData.scenario} plan={fixtureData.cases[0]?.output.plans[selectedPlan] ?? null} /><aside className="dashboard-side"><RescuePlanPanel scenario={fixtureData.scenario} baseline={fixtureData.cases[0].output} selectedPlan={selectedPlan} onSelect={selectPlan} /><div className="operating-note"><span><Icon name="shield" size={16} /></span><div><b>Human review required</b><p>All routes and capacities shown are illustrative fixture data. This exercise does not dispatch responders.</p></div></div></aside><div className="detail-grid"><IncidentPanel scenario={fixtureData.scenario} /><ActivityPanel events={events} /></div></div>
+        <SummaryCards scenario={fixtureData.scenario} />
         <FixtureCheck cases={fixtureData.cases} />
       </>}
       {activePage === 'incidents' && (exercise.mode === 'exercise'
