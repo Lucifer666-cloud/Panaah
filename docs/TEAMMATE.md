@@ -27,3 +27,11 @@ Open PR / contract changes: No PR opened; no shared API contract changes.
 Cloud status (sanitised): No cloud deployment performed; deployment status unverified.
 
 Blocker / next action / dependency: Waiting for Yash to confirm backend readiness. Once confirmed, configure the frontend API base URL and verify `/health`, `/state`, `/simulate`, CORS and frontend-backend integration. No backend or shared fixture changes made by this teammate.
+
+Branch & base: feat/aws-cloud-auth-deploy off origin/feat/a3-5-mission-control-v2 (and the PR URL for feat/a3-5-mission-control-v2 once opened).
+
+Cognito & API config: ap-south-1, [https://rtnsdkglm7.execute-api.ap-south-1.amazonaws.com](https://rtnsdkglm7.execute-api.ap-south-1.amazonaws.com), AppClientId 1lja1bhpv4vus764vif3d639ma, USER_PASSWORD_AUTH, in-memory AccessToken only (no localStorage/sessionStorage, no IAM credentials).
+
+Public Vite env vars: VITE_AWS_REGION, VITE_CLOUD_API_BASE_URL, VITE_COGNITO_APP_CLIENT_ID.
+
+Verification & artifact: npx.cmd tsc --noEmit and npm.cmd run build passed (npm.cmd test had no test script in package.json), Panaah-Frontend-Deploy.zip (118554 bytes, SHA-256 starting FCE5352C4050F40280E8CBFD0A6518F8DE0A65783ED24A85A221A6F3...), and a note that live cloud mutations were not executed.

@@ -1,8 +1,26 @@
 import type { V2ErrorResponse } from '../types/v2'
 import type { V2Operations } from './apiV2'
-const V2_BASE_URL = 'http://127.0.0.1:8001'
+import {
+  clearCloudSession,
+  getCloudAccessToken,
+  getCloudConfig,
+  isCloudSessionExpired,
+} from './cognitoAuth'
 
+export type V2BackendMode = 'local' | 'cloud'
+
+const LOCAL_V2_BASE_URL = 'http://127.0.0.1:8001'
+
+let backendMode: V2BackendMode = 'local'
 let operatorToken = ''
+
+export function setV2BackendMode(mode: V2BackendMode): void {
+  backendMode = mode
+}
+
+export function getV2BackendMode(): V2BackendMode {
+  return backendMode
+}
 
 export function setOperatorToken(token: string): void {
   operatorToken = token.trim()
@@ -19,13 +37,79 @@ export function hasOperatorToken(): boolean {
 export class V2ApiError extends Error {
   readonly status: number
   readonly payload: V2ErrorResponse | null
+  readonly code: string | null
 
-  constructor(status: number, message: string, payload: V2ErrorResponse | null = null) {
+  constructor(
+    status: number,
+    message: string,
+    payload: V2ErrorResponse | null = null,
+    code: string | null = null
+  ) {
     super(message)
     this.name = 'V2ApiError'
     this.status = status
     this.payload = payload
+    this.code = code
   }
+}
+
+function getBaseUrl(): string {
+  if (backendMode === 'cloud') {
+    return getCloudConfig().apiBaseUrl
+  }
+  return LOCAL_V2_BASE_URL
+}
+
+function resolveBearerToken(): string | null {
+  if (backendMode === 'cloud') {
+    if (isCloudSessionExpired()) {
+      clearCloudSession()
+      throw new V2ApiError(
+        401,
+        'Cognito session expired. Sign in again to continue.',
+        null,
+        'SESSION_EXPIRED'
+      )
+    }
+    return getCloudAccessToken()
+  }
+  return operatorToken || null
+}
+
+function extractErrorDetails(
+  parsed: unknown,
+  status: number,
+  opName: string
+): { message: string; payload: V2ErrorResponse | null; code: string | null } {
+  if (typeof parsed !== 'object' || parsed === null) {
+    return {
+      message: `V2 ${opName} failed with HTTP ${status}`,
+      payload: null,
+      code: null,
+    }
+  }
+
+  const record = parsed as Record<string, unknown>
+  const payload =
+    'code' in record || 'error' in record || 'message' in record
+      ? (parsed as V2ErrorResponse)
+      : null
+
+  const code =
+    typeof record.code === 'string'
+      ? record.code
+      : typeof record.ErrorType === 'string'
+        ? record.ErrorType
+        : null
+
+  const message =
+    typeof record.message === 'string' && record.message.trim()
+      ? record.message
+      : typeof record.error === 'string' && record.error.trim()
+        ? record.error
+        : `V2 ${opName} failed with HTTP ${status}`
+
+  return { message, payload, code }
 }
 
 async function callV2<Name extends keyof V2Operations>(
@@ -36,9 +120,10 @@ async function callV2<Name extends keyof V2Operations>(
   options?: { idempotencyKey?: string }
 ): Promise<V2Operations[Name]['response']> {
   const headers: Record<string, string> = { Accept: 'application/json' }
+  const token = resolveBearerToken()
 
-  if (operatorToken) {
-    headers.Authorization = `Bearer ${operatorToken}`
+  if (token) {
+    headers.Authorization = `Bearer ${token}`
   }
   if (body !== undefined) {
     headers['Content-Type'] = 'application/json'
@@ -47,7 +132,7 @@ async function callV2<Name extends keyof V2Operations>(
     headers['Idempotency-Key'] = options.idempotencyKey
   }
 
-  const res = await fetch(`${V2_BASE_URL}${path}`, {
+  const res = await fetch(`${getBaseUrl()}${path}`, {
     method,
     headers,
     body: body !== undefined ? JSON.stringify(body) : undefined,
@@ -64,13 +149,11 @@ async function callV2<Name extends keyof V2Operations>(
   }
 
   if (!res.ok) {
-    const errPayload =
-      typeof parsed === 'object' && parsed !== null ? (parsed as V2ErrorResponse) : null
-    const message =
-      errPayload && 'message' in errPayload && typeof errPayload.message === 'string'
-        ? errPayload.message
-        : `V2 ${String(name)} failed with HTTP ${res.status}`
-    throw new V2ApiError(res.status, message, errPayload)
+    if (res.status === 401 && backendMode === 'cloud') {
+      clearCloudSession()
+    }
+    const { message, payload, code } = extractErrorDetails(parsed, res.status, String(name))
+    throw new V2ApiError(res.status, message, payload, code)
   }
 
   return parsed as V2Operations[Name]['response']
