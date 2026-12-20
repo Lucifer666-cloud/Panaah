@@ -1,0 +1,631 @@
+[
+  {
+    "ok": true,
+    "mode": "EXERCISE",
+    "source": "DETERMINISTIC_OFFLINE",
+    "case": "incident",
+    "snapshotId": "SYNTHETIC-I-01-R4",
+    "revision": 4,
+    "tool": "get_incident",
+    "arguments": {},
+    "answer": "Incident I-01: 5 modeled people; status ASSIGNED.",
+    "evidence": {
+      "id": "I-01",
+      "node": "I",
+      "people": 5,
+      "status": "ASSIGNED"
+    },
+    "limitations": "Synthetic schematic only; times exclude loading. No real road safety assessment, contact, dispatch or reservation. Human review required."
+  },
+  {
+    "ok": true,
+    "mode": "EXERCISE",
+    "source": "DETERMINISTIC_OFFLINE",
+    "case": "resources",
+    "snapshotId": "SYNTHETIC-I-01-R4",
+    "revision": 4,
+    "tool": "get_resources",
+    "arguments": {},
+    "answer": "Team and refuge records are shown in evidence. Held places are reservations, not arrivals or actual occupancy.",
+    "evidence": {
+      "teams": [
+        {
+          "id": "Alpha",
+          "node": "A",
+          "seats": 6,
+          "assignment": "P-I-01-R3"
+        },
+        {
+          "id": "Bravo",
+          "node": "B",
+          "seats": 10,
+          "assignment": null
+        }
+      ],
+      "refuges": [
+        {
+          "id": "Shelter A",
+          "node": "S",
+          "free": 10,
+          "held": 0,
+          "occupied_since_start": 0
+        },
+        {
+          "id": "Hall C",
+          "node": "C",
+          "free": 30,
+          "held": 0,
+          "occupied_since_start": 0
+        },
+        {
+          "id": "Hotel B",
+          "node": "H",
+          "free": 3,
+          "held": 5,
+          "occupied_since_start": 0
+        }
+      ]
+    },
+    "limitations": "Synthetic schematic only; times exclude loading. No real road safety assessment, contact, dispatch or reservation. Human review required."
+  },
+  {
+    "ok": true,
+    "mode": "EXERCISE",
+    "source": "DETERMINISTIC_OFFLINE",
+    "case": "network",
+    "snapshotId": "SYNTHETIC-I-01-R4",
+    "revision": 4,
+    "tool": "get_network_status",
+    "arguments": {},
+    "answer": "Recorded exercise closures: J-S, K-I.",
+    "evidence": {
+      "edges": [
+        [
+          "A",
+          "J",
+          6
+        ],
+        [
+          "B",
+          "K",
+          8
+        ],
+        [
+          "J",
+          "I",
+          8
+        ],
+        [
+          "K",
+          "I",
+          12
+        ],
+        [
+          "J",
+          "S",
+          5
+        ],
+        [
+          "J",
+          "C",
+          13
+        ],
+        [
+          "K",
+          "H",
+          5
+        ]
+      ],
+      "closed": [
+        "J-S",
+        "K-I"
+      ]
+    },
+    "limitations": "Synthetic schematic only; times exclude loading. No real road safety assessment, contact, dispatch or reservation. Human review required."
+  },
+  {
+    "ok": true,
+    "mode": "EXERCISE",
+    "source": "DETERMINISTIC_OFFLINE",
+    "case": "initial-plan",
+    "snapshotId": "SYNTHETIC-I-01-R2",
+    "revision": 2,
+    "tool": "get_proposals",
+    "arguments": {},
+    "answer": "5/5 modeled people covered; top proposal Alpha -> Hotel B, 31 simulated minutes; path A -> J -> I -> K -> H.",
+    "evidence": {
+      "mode": "SIMULATION",
+      "revision": 2,
+      "closed": [
+        "J-S"
+      ],
+      "people": 5,
+      "covered": 5,
+      "plans": [
+        {
+          "team": "Alpha",
+          "refuge": "Hotel B",
+          "minutes": 31,
+          "path": [
+            "A",
+            "J",
+            "I",
+            "K",
+            "H"
+          ]
+        },
+        {
+          "team": "Alpha",
+          "refuge": "Hall C",
+          "minutes": 35,
+          "path": [
+            "A",
+            "J",
+            "I",
+            "J",
+            "C"
+          ]
+        },
+        {
+          "team": "Bravo",
+          "refuge": "Hotel B",
+          "minutes": 37,
+          "path": [
+            "B",
+            "K",
+            "I",
+            "K",
+            "H"
+          ]
+        },
+        {
+          "team": "Bravo",
+          "refuge": "Hall C",
+          "minutes": 41,
+          "path": [
+            "B",
+            "K",
+            "I",
+            "J",
+            "C"
+          ]
+        }
+      ],
+      "rejected": [
+        {
+          "team": "Alpha",
+          "refuge": "Shelter A",
+          "reason": "no eligible path"
+        },
+        {
+          "team": "Bravo",
+          "refuge": "Shelter A",
+          "reason": "no eligible path"
+        }
+      ]
+    },
+    "limitations": "Synthetic schematic only; times exclude loading. No real road safety assessment, contact, dispatch or reservation. Human review required."
+  },
+  {
+    "ok": true,
+    "mode": "EXERCISE",
+    "source": "DETERMINISTIC_OFFLINE",
+    "case": "replacement",
+    "snapshotId": "SYNTHETIC-I-01-R4",
+    "revision": 4,
+    "tool": "get_proposals",
+    "arguments": {},
+    "answer": "5/5 modeled people covered; top proposal Alpha -> Hall C, 35 simulated minutes; path A -> J -> I -> J -> C.",
+    "evidence": {
+      "mode": "SIMULATION",
+      "revision": 4,
+      "closed": [
+        "J-S",
+        "K-I"
+      ],
+      "people": 5,
+      "covered": 5,
+      "plans": [
+        {
+          "team": "Alpha",
+          "refuge": "Hall C",
+          "minutes": 35,
+          "path": [
+            "A",
+            "J",
+            "I",
+            "J",
+            "C"
+          ]
+        }
+      ],
+      "rejected": [
+        {
+          "team": "Alpha",
+          "refuge": "Shelter A",
+          "reason": "no eligible path"
+        },
+        {
+          "team": "Alpha",
+          "refuge": "Hotel B",
+          "reason": "no eligible path"
+        },
+        {
+          "team": "Bravo",
+          "refuge": "Shelter A",
+          "reason": "no eligible path"
+        },
+        {
+          "team": "Bravo",
+          "refuge": "Hall C",
+          "reason": "no eligible path"
+        },
+        {
+          "team": "Bravo",
+          "refuge": "Hotel B",
+          "reason": "no eligible path"
+        }
+      ]
+    },
+    "limitations": "Synthetic schematic only; times exclude loading. No real road safety assessment, contact, dispatch or reservation. Human review required."
+  },
+  {
+    "ok": true,
+    "mode": "EXERCISE",
+    "source": "DETERMINISTIC_OFFLINE",
+    "case": "current-plan",
+    "snapshotId": "SYNTHETIC-I-01-R4",
+    "revision": 4,
+    "tool": "explain_plan",
+    "arguments": {},
+    "answer": "Prior plan P-I-01-R3 is NEEDS_REVIEW; affected roads: K-I. Its historical estimate was 31 minutes, not a current recommendation. 5/5 modeled people covered; top proposal Alpha -> Hall C, 35 simulated minutes; path A -> J -> I -> J -> C.",
+    "evidence": {
+      "priorPlan": {
+        "team": "Alpha",
+        "refuge": "Hotel B",
+        "minutes": 31,
+        "path": [
+          "A",
+          "J",
+          "I",
+          "K",
+          "H"
+        ],
+        "id": "P-I-01-R3",
+        "people": 5,
+        "status": "NEEDS_REVIEW",
+        "invalidated_edges": [
+          "K-I"
+        ]
+      },
+      "proposals": {
+        "mode": "SIMULATION",
+        "revision": 4,
+        "closed": [
+          "J-S",
+          "K-I"
+        ],
+        "people": 5,
+        "covered": 5,
+        "plans": [
+          {
+            "team": "Alpha",
+            "refuge": "Hall C",
+            "minutes": 35,
+            "path": [
+              "A",
+              "J",
+              "I",
+              "J",
+              "C"
+            ]
+          }
+        ],
+        "rejected": [
+          {
+            "team": "Alpha",
+            "refuge": "Shelter A",
+            "reason": "no eligible path"
+          },
+          {
+            "team": "Alpha",
+            "refuge": "Hotel B",
+            "reason": "no eligible path"
+          },
+          {
+            "team": "Bravo",
+            "refuge": "Shelter A",
+            "reason": "no eligible path"
+          },
+          {
+            "team": "Bravo",
+            "refuge": "Hall C",
+            "reason": "no eligible path"
+          },
+          {
+            "team": "Bravo",
+            "refuge": "Hotel B",
+            "reason": "no eligible path"
+          }
+        ]
+      }
+    },
+    "limitations": "Synthetic schematic only; times exclude loading. No real road safety assessment, contact, dispatch or reservation. Human review required."
+  },
+  {
+    "ok": true,
+    "mode": "EXERCISE",
+    "source": "DETERMINISTIC_OFFLINE",
+    "case": "both-roads",
+    "snapshotId": "SYNTHETIC-I-01-R4",
+    "revision": 4,
+    "tool": "simulate",
+    "arguments": {
+      "edits": {
+        "close": [
+          "J-I"
+        ]
+      }
+    },
+    "answer": "0/5 modeled people covered; no eligible plan; time N/A.",
+    "evidence": {
+      "mode": "SIMULATION",
+      "revision": 4,
+      "closed": [
+        "J-I",
+        "J-S",
+        "K-I"
+      ],
+      "people": 5,
+      "covered": 0,
+      "plans": [],
+      "rejected": [
+        {
+          "team": "Alpha",
+          "refuge": "Shelter A",
+          "reason": "no eligible path"
+        },
+        {
+          "team": "Alpha",
+          "refuge": "Hall C",
+          "reason": "no eligible path"
+        },
+        {
+          "team": "Alpha",
+          "refuge": "Hotel B",
+          "reason": "no eligible path"
+        },
+        {
+          "team": "Bravo",
+          "refuge": "Shelter A",
+          "reason": "no eligible path"
+        },
+        {
+          "team": "Bravo",
+          "refuge": "Hall C",
+          "reason": "no eligible path"
+        },
+        {
+          "team": "Bravo",
+          "refuge": "Hotel B",
+          "reason": "no eligible path"
+        }
+      ]
+    },
+    "limitations": "Synthetic schematic only; times exclude loading. No real road safety assessment, contact, dispatch or reservation. Human review required."
+  },
+  {
+    "ok": true,
+    "mode": "EXERCISE",
+    "source": "DETERMINISTIC_OFFLINE",
+    "case": "temporary-j",
+    "snapshotId": "SYNTHETIC-I-01-R4",
+    "revision": 4,
+    "tool": "simulate",
+    "arguments": {
+      "edits": {
+        "openJ": true
+      }
+    },
+    "answer": "5/5 modeled people covered; top proposal Alpha -> Temporary J, 22 simulated minutes; path A -> J -> I -> J.",
+    "evidence": {
+      "mode": "SIMULATION",
+      "revision": 4,
+      "closed": [
+        "J-S",
+        "K-I"
+      ],
+      "people": 5,
+      "covered": 5,
+      "plans": [
+        {
+          "team": "Alpha",
+          "refuge": "Temporary J",
+          "minutes": 22,
+          "path": [
+            "A",
+            "J",
+            "I",
+            "J"
+          ]
+        },
+        {
+          "team": "Alpha",
+          "refuge": "Hall C",
+          "minutes": 35,
+          "path": [
+            "A",
+            "J",
+            "I",
+            "J",
+            "C"
+          ]
+        }
+      ],
+      "rejected": [
+        {
+          "team": "Alpha",
+          "refuge": "Shelter A",
+          "reason": "no eligible path"
+        },
+        {
+          "team": "Alpha",
+          "refuge": "Hotel B",
+          "reason": "no eligible path"
+        },
+        {
+          "team": "Bravo",
+          "refuge": "Shelter A",
+          "reason": "no eligible path"
+        },
+        {
+          "team": "Bravo",
+          "refuge": "Hall C",
+          "reason": "no eligible path"
+        },
+        {
+          "team": "Bravo",
+          "refuge": "Hotel B",
+          "reason": "no eligible path"
+        },
+        {
+          "team": "Bravo",
+          "refuge": "Temporary J",
+          "reason": "no eligible path"
+        }
+      ]
+    },
+    "limitations": "Synthetic schematic only; times exclude loading. No real road safety assessment, contact, dispatch or reservation. Human review required."
+  },
+  {
+    "ok": true,
+    "mode": "EXERCISE",
+    "source": "DETERMINISTIC_OFFLINE",
+    "case": "remove-alpha",
+    "snapshotId": "SYNTHETIC-I-01-R2",
+    "revision": 2,
+    "tool": "simulate",
+    "arguments": {
+      "edits": {
+        "removeTeam": "Alpha"
+      }
+    },
+    "answer": "5/5 modeled people covered; top proposal Bravo -> Hotel B, 37 simulated minutes; path B -> K -> I -> K -> H.",
+    "evidence": {
+      "mode": "SIMULATION",
+      "revision": 2,
+      "closed": [
+        "J-S"
+      ],
+      "people": 5,
+      "covered": 5,
+      "plans": [
+        {
+          "team": "Bravo",
+          "refuge": "Hotel B",
+          "minutes": 37,
+          "path": [
+            "B",
+            "K",
+            "I",
+            "K",
+            "H"
+          ]
+        },
+        {
+          "team": "Bravo",
+          "refuge": "Hall C",
+          "minutes": 41,
+          "path": [
+            "B",
+            "K",
+            "I",
+            "J",
+            "C"
+          ]
+        }
+      ],
+      "rejected": [
+        {
+          "team": "Alpha",
+          "refuge": "Shelter A",
+          "reason": "team unavailable"
+        },
+        {
+          "team": "Alpha",
+          "refuge": "Hall C",
+          "reason": "team unavailable"
+        },
+        {
+          "team": "Alpha",
+          "refuge": "Hotel B",
+          "reason": "team unavailable"
+        },
+        {
+          "team": "Bravo",
+          "refuge": "Shelter A",
+          "reason": "no eligible path"
+        }
+      ]
+    },
+    "limitations": "Synthetic schematic only; times exclude loading. No real road safety assessment, contact, dispatch or reservation. Human review required."
+  },
+  {
+    "ok": true,
+    "mode": "EXERCISE",
+    "source": "DETERMINISTIC_OFFLINE",
+    "case": "eleven-people",
+    "snapshotId": "SYNTHETIC-I-01-R2",
+    "revision": 2,
+    "tool": "simulate",
+    "arguments": {
+      "edits": {
+        "people": 11
+      }
+    },
+    "answer": "0/11 modeled people covered; no eligible plan; time N/A.",
+    "evidence": {
+      "mode": "SIMULATION",
+      "revision": 2,
+      "closed": [
+        "J-S"
+      ],
+      "people": 11,
+      "covered": 0,
+      "plans": [],
+      "rejected": [
+        {
+          "team": "Alpha",
+          "refuge": "Shelter A",
+          "reason": "insufficient seats"
+        },
+        {
+          "team": "Alpha",
+          "refuge": "Hall C",
+          "reason": "insufficient seats"
+        },
+        {
+          "team": "Alpha",
+          "refuge": "Hotel B",
+          "reason": "insufficient seats"
+        },
+        {
+          "team": "Bravo",
+          "refuge": "Shelter A",
+          "reason": "insufficient seats"
+        },
+        {
+          "team": "Bravo",
+          "refuge": "Hall C",
+          "reason": "insufficient seats"
+        },
+        {
+          "team": "Bravo",
+          "refuge": "Hotel B",
+          "reason": "insufficient seats"
+        }
+      ]
+    },
+    "limitations": "Synthetic schematic only; times exclude loading. No real road safety assessment, contact, dispatch or reservation. Human review required."
+  }
+]
