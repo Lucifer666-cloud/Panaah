@@ -454,3 +454,37 @@ Next:
 - Verify cloud connection from the browser.
 - Deploy frontend to Amplify.
 - Execute and record the full R1-R7 exercise.
+
+## 20 December — Amplify hosting and CORS integration
+
+Backend branch: feat/integration-cors
+Previously confirmed commit: 0e0789a
+
+Verified:
+- Amplify production frontend deployed.
+- Resolved nested static asset HTTP 404 errors.
+- All five required static files return HTTP 200.
+- Hosted frontend renders successfully.
+- Updated backend CORS to the exact Amplify HTTPS origin.
+- Cloud CORS preflight returns HTTP 204.
+- Authorization, Content-Type and Idempotency-Key allowed.
+- Unauthenticated state access returns HTTP 401.
+
+Frontend URL:
+https://panaah-mission-control.amplify.app
+
+Corrected deployment artifact SHA-256:
+d993d7e4be5f331d36eb224d353e0b9cd59c62862d8342f056e6139ae96aae88
+
+Limitations:
+- Static asset relocation is a deployment workaround.
+- Reproducible source-level packaging correction assigned to Suhani.
+- Hosted authenticated lifecycle verification pending.
+- Final product-quality frontend polish in progress.
+- Live Sarathi Bedrock verification pending.
+
+Next:
+- Review and integrate stacked feature PRs.
+- Deploy polished frontend.
+- Verify and record the R1-R7 cloud exercise.
+- Complete documentation and submission.
