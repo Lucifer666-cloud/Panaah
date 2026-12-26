@@ -1105,3 +1105,117 @@ button {
     margin-inline-start: 56px;
   }
 }
+
+/* Exercise workspace presentation */
+.topbar .exercise-pill {
+  display: inline-flex;
+  color: #efd69f;
+  background: #30291d;
+  border-color: #665232;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .6px;
+}
+
+.mission-dashboard-grid {
+  margin-bottom: 22px;
+}
+
+input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
+select,
+textarea {
+  color-scheme: dark;
+  background-color: #15232d;
+  color: #e0e9ed;
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+  color-scheme: dark;
+  accent-color: #55cbbb;
+}
+
+.simulation-page .simulation-scope-note {
+  line-height: 1.5;
+}
+
+.activity-page .timeline-detail,
+.activity-page .timeline-list {
+  min-width: 0;
+}
+
+.connection-status-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+  padding: 14px 20px;
+  border-top: 1px solid var(--line-soft);
+}
+
+.connection-status-copy {
+  display: flex;
+  flex: 1 1 220px;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  min-width: 0;
+  color: #a5b7c0;
+  overflow-wrap: anywhere;
+}
+
+.connection-status-badge {
+  padding: 5px 9px;
+  border: 1px solid #40515c;
+  border-radius: 20px;
+  background: #1b2a34;
+  color: #bccbd2;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.connection-status-badge.connected {
+  border-color: #36584c;
+  background: #193229;
+  color: #a0e1b8;
+}
+
+.connection-status-strip > button {
+  flex: none;
+  margin-inline-start: auto;
+}
+
+.connection-input-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  min-width: 0;
+}
+
+.connection-input-grid input,
+.cloud-connection-panel,
+.cloud-connection-panel > div,
+.cloud-connection-panel input {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.topbar .topbar-actions {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.topbar .source-pill {
+  min-width: 0;
+  max-width: 100%;
+  height: auto;
+  min-height: 27px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.topbar .source-dot {
+  flex: none;
+}

@@ -22,7 +22,6 @@ export function Sidebar({ open, mobile, onClose, onToggle, menuRef, activePage, 
       <div className="brand"><span className="brand-mark"><Icon name="shield" size={23} /></span><span className="brand-copy"><b>panaah</b><small>WINTER RESPONSE</small></span>
         <button ref={menuRef} type="button" className="icon-button navigation-menu" onClick={onToggle} aria-label={open ? 'Collapse navigation' : 'Open navigation'} aria-expanded={open} aria-controls="main-navigation"><Icon name="menu" /></button>
       </div>
-      <div className="workspace-label">WORKSPACE <span>01</span></div>
       <nav id="main-navigation" aria-label="Main navigation" className="side-nav" inert={!open}>
         {links.map(link => link.page
           ? <a key={link.label} href={`#${link.page}`} className={`nav-link ${activePage === link.page ? 'active' : ''}`} aria-current={activePage === link.page ? 'page' : undefined} onClick={() => onNavigate(link.page!)}><Icon name={link.icon} /><span>{link.label}</span></a>

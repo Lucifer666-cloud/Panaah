@@ -8,7 +8,6 @@ import {
 import {
   clearCloudSession,
   getCloudConfig,
-  getCloudSession,
   isCloudSessionExpired,
   signInWithCognito,
 } from '../services/cognitoAuth'
@@ -26,7 +25,7 @@ export function ExerciseConnection() {
   } = useExerciseStore()
 
   const [sourceKind, setSourceKind] = useState<'fixtures' | 'local' | 'cloud'>(
-    mode === 'fixtures' ? 'fixtures' : 'local'
+    'cloud'
   )
   const [tokenInput, setTokenInput] = useState('')
   const [username, setUsername] = useState('')
@@ -36,7 +35,6 @@ export function ExerciseConnection() {
   const [signingIn, setSigningIn] = useState(false)
 
   const cloudConfig = getCloudConfig()
-  const cloudSession = getCloudSession()
   const cloudExpired = isCloudSessionExpired()
 
   const handleSelectFixtures = () => {
@@ -129,36 +127,23 @@ export function ExerciseConnection() {
         <button
           type="button"
           className={
-            sourceKind === 'local' && mode === 'exercise'
+            sourceKind === 'cloud'
               ? 'button-primary'
               : 'button-secondary'
           }
-          aria-pressed={sourceKind === 'local' && mode === 'exercise'}
-          onClick={handleSelectLocal}
-        >
-          Local exercise (127.0.0.1)
-        </button>
-        <button
-          type="button"
-          className={
-            sourceKind === 'cloud' && mode === 'exercise'
-              ? 'button-primary'
-              : 'button-secondary'
-          }
-          aria-pressed={sourceKind === 'cloud' && mode === 'exercise'}
+          aria-pressed={sourceKind === 'cloud'}
           onClick={handleSelectCloud}
         >
           AWS Cloud Exercise
         </button>
-        {mode === 'exercise' && (
-          <button
-            type="button"
-            className="button-secondary"
-            onClick={handleDisconnect}
-          >
-            Sign out &amp; disconnect
-          </button>
-        )}
+        {import.meta.env.DEV && <button
+          type="button"
+          className={sourceKind === 'local' ? 'button-primary' : 'button-secondary'}
+          aria-pressed={sourceKind === 'local'}
+          onClick={handleSelectLocal}
+        >
+          Local exercise
+        </button>}
       </div>
 
       {mode === 'exercise' && sourceKind === 'local' && (
@@ -181,14 +166,7 @@ export function ExerciseConnection() {
             >
               Operator token (in-memory only)
             </label>
-            <div
-              style={{
-                display: 'flex',
-                flexWrap: 'wrap',
-                gap: '10px',
-                alignItems: 'center',
-              }}
-            >
+            <div className="connection-input-grid">
               <input
                 id="v2-operator-token"
                 type="password"
@@ -205,20 +183,13 @@ export function ExerciseConnection() {
                   color: '#f8fafc',
                 }}
               />
-              <button
-                type="button"
-                className="button-secondary"
-                onClick={handleLocalConnect}
-              >
-                Connect local
-              </button>
             </div>
           </div>
         </div>
       )}
 
       {mode === 'exercise' && sourceKind === 'cloud' && (
-        <div
+        <div className="cloud-connection-panel"
           style={{
             marginTop: '16px',
             padding: '16px',
@@ -378,24 +349,6 @@ export function ExerciseConnection() {
             />
           </div>
 
-          {/* Line 4: submit button */}
-          <div>
-            <button
-              type="button"
-              className="button-primary"
-              disabled={signingIn}
-              onClick={handleCloudSignIn}
-            >
-              {signingIn ? 'Signing in…' : 'Sign in & fetch state'}
-            </button>
-          </div>
-
-          {cloudSession && (
-            <p role="status" style={{ margin: 0, color: '#6ee7b7' }}>
-              Signed in as {cloudSession.username} (in-memory AccessToken
-              active).
-            </p>
-          )}
           {cloudExpired && (
             <p role="alert" style={{ margin: 0, color: '#fcd34d' }}>
               Cognito session expired. Sign in again to reauthenticate.
@@ -409,32 +362,27 @@ export function ExerciseConnection() {
         </div>
       )}
 
-      <div
-        style={{
-          marginTop: '14px',
-          display: 'flex',
-          flexDirection: 'column',
-          gap: '4px',
-        }}
-      >
-        <p role="status" aria-live="polite" style={{ margin: 0 }}>
-          {mode === 'fixtures' && import.meta.env.DEV
-            ? 'Showing local fixtures.'
-            : `Connection: ${status}.`}
-          {mode === 'exercise' &&
-            revision !== null &&
-            ` Revision R${revision}${stale ? ' (stale)' : ''}.`}
-        </p>
-        {mode === 'exercise' && message && (
-          <p role="status" style={{ margin: 0 }}>
-            {message}
-          </p>
-        )}
-        {mode === 'exercise' && revision === null && (
-          <p style={{ margin: 0, color: '#94a3b8' }}>
-            No confirmed exercise snapshot is available yet.
-          </p>
-        )}
+      <div className="connection-status-strip">
+        <div className="connection-status-copy" role="status" aria-live="polite">
+          <span className={`connection-status-badge ${status === 'connected' && !stale ? 'connected' : ''}`}>
+            {sourceKind === 'fixtures' ? 'Fixtures' : status}
+          </span>
+          <span>{mode === 'exercise' && message ? message
+            : mode === 'exercise' && revision !== null ? `Snapshot R${revision}${stale ? ' · stale' : ''}`
+            : sourceKind === 'fixtures' ? 'Development fixture view'
+            : sourceKind === 'cloud' ? 'Connect to the cloud exercise.' : 'Connect to the local exercise.'}</span>
+        </div>
+        {sourceKind !== 'fixtures' && (mode === 'exercise' && status === 'connected' ? (
+          <button type="button" className="button-secondary" onClick={handleDisconnect}>Disconnect</button>
+        ) : sourceKind === 'cloud' && mode === 'exercise' ? (
+          <button type="button" className="button-primary" disabled={signingIn} onClick={handleCloudSignIn}>
+            {signingIn ? 'Signing in…' : 'Sign in'}
+          </button>
+        ) : sourceKind === 'local' && mode === 'exercise' ? (
+          <button type="button" className="button-primary" onClick={handleLocalConnect}>Connect</button>
+        ) : (
+          <button type="button" className="button-primary" onClick={sourceKind === 'cloud' ? handleSelectCloud : handleSelectLocal}>Connect</button>
+        ))}
       </div>
     </section>
   )
